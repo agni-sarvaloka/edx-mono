@@ -1,0 +1,9 @@
+[provider]
+cluster = "Localnet"
+wallet = "~/.config/solana/id.json"
+
+[programs.localnet]
+governance = "Gov111111111111111111111111111111111111111"
+market_registry = "Mrk111111111111111111111111111111111111111"
+treasury = "Trs111111111111111111111111111111111111111"
+reporter_attribution = "Rpt111111111111111111111111111111111111111"

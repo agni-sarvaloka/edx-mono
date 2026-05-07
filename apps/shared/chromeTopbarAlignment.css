@@ -1,0 +1,364 @@
+/*
+ * Vertical shell: utility bar + FeedbackProvider subtree fill the viewport.
+ */
+html body.edx-with-utility-chrome {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/*
+ * Main app header (second bar) — fixed min-height token + gaps (uses :root vars from utilityTopBar.css).
+ * html+body bumps specificity above per-app globals (e.g. wireframe overrides).
+ * Horizontal inset must match `.edxUtilityTopBarInner` (utilityTopBar.css): same --page-pad-x + safe-area.
+ */
+
+html body.edx-with-utility-chrome header.topbar {
+  padding-top: var(--edx-app-topbar-pad-y, 4px) !important;
+  padding-bottom: var(--edx-app-topbar-pad-y, 4px) !important;
+  padding-left: max(env(safe-area-inset-left, 0px), var(--page-pad-x, 16px)) !important;
+  padding-right: max(env(safe-area-inset-right, 0px), var(--page-pad-x, 16px)) !important;
+  /* Taller than utility strip — `--edx-app-topbar-h` defaults to 2× `--edx-utility-h` */
+  height: var(--edx-app-topbar-h, 64px) !important;
+  min-height: var(--edx-app-topbar-h, 64px) !important;
+  max-height: var(--edx-app-topbar-h, 64px) !important;
+  box-sizing: border-box !important;
+  align-items: center !important;
+  flex-wrap: nowrap !important;
+}
+
+html body.edx-with-utility-chrome header.topbar.topbarWithCenter {
+  /* Grid shells can wrap to two rows on narrow breakpoints — fixed height would clip them */
+  height: auto !important;
+  max-height: none !important;
+  min-height: var(--edx-app-topbar-h, 64px) !important;
+  align-items: center !important;
+  row-gap: 4px !important;
+  column-gap: clamp(10px, 1.8vw, 18px) !important;
+  display: grid !important;
+  grid-template-columns: auto minmax(0, 1fr) auto !important;
+  grid-template-areas: "leading center right" !important;
+}
+
+html body.edx-with-utility-chrome header.topbar .topbarLeading {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  min-width: 0 !important;
+  grid-area: leading;
+  justify-self: start;
+}
+
+html body.edx-with-utility-chrome header.topbar .topbarCenterNav {
+  grid-area: center;
+  justify-self: center;
+  display: inline-flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+
+html body.edx-with-utility-chrome header.topbar .topbarRight {
+  grid-area: right;
+  justify-self: end;
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  flex-wrap: nowrap !important;
+  row-gap: 0 !important;
+  min-width: 0 !important;
+}
+
+html body.edx-with-utility-chrome header.topbar .brand {
+  padding: 0 !important;
+  margin: 0 !important;
+  gap: 8px !important;
+  align-items: center !important;
+}
+
+html body.edx-with-utility-chrome header.topbar .brandCore,
+html body.edx-with-utility-chrome header.topbar .brandApp {
+  line-height: 1.2 !important;
+}
+
+html body.edx-with-utility-chrome header.topbar .brandDivider {
+  align-self: center !important;
+  height: 16px !important;
+}
+
+html body.edx-with-utility-chrome header.topbar .edxGeoBrandCluster {
+  align-items: center !important;
+}
+
+html body.edx-with-utility-chrome header.topbar .menuButton,
+html body.edx-with-utility-chrome header.topbar .headerAvatar {
+  width: 30px !important;
+  height: 30px !important;
+  min-width: 30px !important;
+  min-height: 30px !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+}
+
+html body.edx-with-utility-chrome header.topbar .menuButton svg,
+html body.edx-with-utility-chrome header.topbar .headerAvatar svg {
+  width: 15px !important;
+  height: 15px !important;
+}
+
+html body.edx-with-utility-chrome header.topbar .assemblyHeaderNavItem {
+  padding: 5px 12px !important;
+  min-height: 30px !important;
+  box-sizing: border-box !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 4px !important;
+}
+
+html body.edx-with-utility-chrome header.topbar .consoleHeaderNavItem {
+  padding: 5px 12px !important;
+  min-height: 30px !important;
+  box-sizing: border-box !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 4px !important;
+}
+
+html body.edx-with-utility-chrome header.topbar .docsHeaderNavTrigger {
+  min-height: 30px !important;
+  padding: 5px 12px !important;
+  box-sizing: border-box !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  border-radius: 4px !important;
+}
+
+html body.edx-with-utility-chrome header.topbar .walletControl {
+  display: flex !important;
+  align-items: center !important;
+}
+
+html body.edx-with-utility-chrome header.topbar .walletControlButton {
+  min-height: 30px !important;
+  padding: 3px 10px !important;
+  gap: 8px !important;
+  align-items: center !important;
+  box-sizing: border-box !important;
+}
+
+html body.edx-with-utility-chrome header.topbar .walletControlMain {
+  flex-direction: row !important;
+  align-items: center !important;
+  flex-wrap: nowrap !important;
+  gap: 6px 10px !important;
+  min-width: 0 !important;
+}
+
+html body.edx-with-utility-chrome header.topbar .walletSpectreRow {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  flex-wrap: nowrap !important;
+  gap: 4px !important;
+  margin: 0 !important;
+  padding: 0 0 0 8px !important;
+  border-left: 1px solid rgba(255, 255, 255, 0.14) !important;
+}
+
+html body.edx-with-utility-chrome header.topbar .walletControlAddress {
+  font-size: 0.68rem !important;
+  line-height: 1.15 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  max-width: min(160px, 28vw) !important;
+}
+
+html body.edx-with-utility-chrome header.topbar .walletSpectreValue {
+  font-size: 0.72rem !important;
+  line-height: 1 !important;
+}
+
+html body.edx-with-utility-chrome header.topbar .walletSpectreBadge {
+  font-size: 0.55rem !important;
+  padding: 0 4px !important;
+  line-height: 1.15 !important;
+}
+
+html body.edx-with-utility-chrome header.topbar .walletControlIcon {
+  width: 22px !important;
+  height: 22px !important;
+  min-width: 22px !important;
+  flex-shrink: 0 !important;
+}
+
+html body.edx-with-utility-chrome section.workspaceShell > .workspaceSidebar,
+html body.edx-with-utility-chrome section.workspaceShell > .workspaceRail {
+  position: sticky !important;
+  top: calc(var(--edx-app-topbar-h, 64px) + 8px) !important;
+  align-self: start !important;
+  max-height: calc(100dvh - var(--edx-app-topbar-h, 64px) - 16px) !important;
+  overflow: auto !important;
+  z-index: 1 !important;
+}
+
+/* Desktop app-shell: only center workspace scrolls */
+@media (min-width: 901px) {
+  html,
+  html body.edx-with-utility-chrome {
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  html body.edx-with-utility-chrome main.page {
+    min-height: calc(100dvh - var(--edx-app-topbar-h, 64px)) !important;
+  }
+
+  /*
+   * Allow footer to start before side columns end:
+   * many apps set `.page { min-height: 100vh; }`, which pushes the footer
+   * below a full viewport even when the workspace content is short.
+   */
+  html body.edx-with-utility-chrome .edxMainViewport > .page {
+    min-height: 0 !important;
+  }
+
+  /* Unified desktop shell across apps: fixed side rails, center-only scroll, optional category bar. */
+  html body.edx-with-utility-chrome main.page {
+    --edx-category-bar-h: 0px;
+    min-height: calc(100vh - var(--edx-chrome-stack-h, 96px)) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+  }
+
+  html body.edx-with-utility-chrome main.page:has(.newsCategorySlick),
+  html body.edx-with-utility-chrome main.page:has(.marketCategorySlick) {
+    --edx-category-bar-h: 42px;
+  }
+
+  html body.edx-with-utility-chrome main.page > section.workspaceShell {
+    height: calc(100vh - var(--edx-chrome-stack-h, 96px) - var(--edx-category-bar-h, 0px)) !important;
+    min-height: calc(100vh - var(--edx-chrome-stack-h, 96px) - var(--edx-category-bar-h, 0px)) !important;
+    max-height: calc(100vh - var(--edx-chrome-stack-h, 96px) - var(--edx-category-bar-h, 0px)) !important;
+    overflow: visible !important;
+    align-items: stretch !important;
+  }
+
+  html body.edx-with-utility-chrome main.page > section.workspaceShell > .workspaceCenter {
+    height: 100% !important;
+    min-height: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+  }
+
+  html body.edx-with-utility-chrome main.page > section.workspaceShell > .workspaceSidebar,
+  html body.edx-with-utility-chrome main.page > section.workspaceShell > .workspaceRail {
+    position: sticky !important;
+    top: 0 !important;
+    height: 100% !important;
+    min-height: 100% !important;
+    max-height: 100% !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+  }
+
+  /* Category-bar consistency for apps using slick category strips. */
+  html body.edx-with-utility-chrome .newsCategorySlick,
+  html body.edx-with-utility-chrome .marketCategorySlick {
+    min-height: 42px !important;
+    padding-top: 7px !important;
+    padding-bottom: 7px !important;
+    align-items: center !important;
+  }
+
+  html body.edx-with-utility-chrome .newsCategorySlickInner,
+  html body.edx-with-utility-chrome .marketCategorySlickInner {
+    min-height: 28px !important;
+    align-items: center !important;
+  }
+
+  html body.edx-with-utility-chrome .newsCategoryChip,
+  html body.edx-with-utility-chrome .marketCategoryChip {
+    min-height: 28px !important;
+    padding: 7px 10px !important;
+    line-height: 1.2 !important;
+  }
+}
+
+/*
+ * Factory (and similar) uses body.edx-wireframe-topbar: per-app globals load after this file and
+ * use shorter selectors (`body.edx-wireframe … !important`), which can win over the block above for
+ * min-height/padding/control sizes — the bar then looks thinner than Console/Market. These rules only
+ * add when BOTH utility chrome and wireframe theme are active, restoring one consistent header band.
+ */
+html body.edx-with-utility-chrome.edx-wireframe-topbar header.topbar {
+  padding-top: var(--edx-app-topbar-pad-y, 4px) !important;
+  padding-bottom: var(--edx-app-topbar-pad-y, 4px) !important;
+  padding-left: max(env(safe-area-inset-left, 0px), var(--page-pad-x, 16px)) !important;
+  padding-right: max(env(safe-area-inset-right, 0px), var(--page-pad-x, 16px)) !important;
+  height: var(--edx-app-topbar-h, 64px) !important;
+  min-height: var(--edx-app-topbar-h, 64px) !important;
+  max-height: var(--edx-app-topbar-h, 64px) !important;
+  box-sizing: border-box !important;
+  align-items: center !important;
+  flex-wrap: nowrap !important;
+}
+
+html body.edx-with-utility-chrome.edx-wireframe-topbar header.topbar .brandDivider {
+  height: 16px !important;
+}
+
+html body.edx-with-utility-chrome.edx-wireframe-topbar header.topbar .menuButton,
+html body.edx-with-utility-chrome.edx-wireframe-topbar header.topbar .headerAvatar {
+  width: 30px !important;
+  height: 30px !important;
+  min-width: 30px !important;
+  min-height: 30px !important;
+}
+
+html body.edx-with-utility-chrome.edx-wireframe-topbar header.topbar .walletControlButton {
+  min-height: 30px !important;
+  padding: 3px 10px !important;
+}
+
+html body.edx-with-utility-chrome.edx-wireframe-topbar header.topbar .walletControlIcon {
+  width: 22px !important;
+  height: 22px !important;
+  min-width: 22px !important;
+}
+
+@media (max-width: 900px) {
+  html body.edx-with-utility-chrome header.topbar:not(.topbarWithCenter) {
+    height: auto !important;
+    max-height: none !important;
+    min-height: var(--edx-app-topbar-h, 64px) !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    row-gap: 6px !important;
+    padding-top: var(--edx-app-topbar-pad-y, 4px) !important;
+    padding-bottom: var(--edx-app-topbar-pad-y, 4px) !important;
+    padding-left: max(env(safe-area-inset-left, 0px), var(--page-pad-x, 16px)) !important;
+    padding-right: max(env(safe-area-inset-right, 0px), var(--page-pad-x, 16px)) !important;
+  }
+
+  html body.edx-with-utility-chrome header.topbar .topbarRight {
+    flex-wrap: wrap !important;
+    row-gap: 8px !important;
+  }
+
+  html body.edx-with-utility-chrome section.workspaceShell > .workspaceSidebar,
+  html body.edx-with-utility-chrome section.workspaceShell > .workspaceRail {
+    position: static !important;
+    top: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+}

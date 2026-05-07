@@ -1,0 +1,171 @@
+/* Wrap page content + footer (used in RootLayout) */
+.edxChromeStack {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.edxChromeStack > :first-child {
+  flex: 1 1 auto;
+}
+
+@media (min-width: 901px) {
+  .edxChromeStack { height: calc(100dvh - var(--edx-utility-h, 36px)); }
+}
+
+.edxMainViewport {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 901px) {
+  .edxMainViewport {
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+}
+
+.edxSiteFooter {
+  margin-top: 12px;
+  padding: 10px max(env(safe-area-inset-right), var(--page-pad-x, 16px))
+    max(12px, env(safe-area-inset-bottom))
+    max(env(safe-area-inset-left), var(--page-pad-x, 16px));
+  width: 100%;
+  border-top: 1px solid var(--line, #d1d1d1);
+  background: color-mix(in srgb, var(--panel, #fbfbfb) 88%, transparent);
+  font-size: 0.78rem;
+  color: var(--muted, #666);
+  position: relative;
+  z-index: 5;
+}
+
+/* Keep footer behavior consistent when rendered inside workspace center pane. */
+@media (min-width: 901px) {
+  html body.edx-with-utility-chrome .workspaceCenter > .edxSiteFooter {
+    margin-top: auto !important;
+    margin-left: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    transform: translateY(-8px);
+  }
+}
+
+[data-edx-theme="dark"] .edxSiteFooter {
+  background: color-mix(in srgb, var(--panel, #161616) 92%, transparent);
+  border-top-color: var(--line, #3a3a3a);
+}
+
+.edxSiteFooterInner {
+  max-width: min(1320px, 100%);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0;
+  border-top: none;
+  background: transparent;
+  border-radius: 0;
+}
+
+/*
+ * Footer alignment:
+ * constrain footer width so it starts after the left sidebar column.
+ * This is driven by whether the app currently has `.workspaceSidebarCollapsed`.
+ */
+@supports selector(:has(*)) {
+  :root {
+    --edx-shell-gap: clamp(8px, 1.1vw, 14px);
+    --edx-shell-inset-x: max(env(safe-area-inset-left, 0px), var(--page-pad-x, 16px));
+  }
+
+  .edxMainViewport:has(.workspaceSidebarCollapsed) .edxSiteFooter {
+    margin-left: calc(var(--edx-shell-inset-x) + 56px + var(--edx-shell-gap)) !important;
+    width: calc(100% - (var(--edx-shell-inset-x) + 56px + var(--edx-shell-gap))) !important;
+  }
+
+  .edxMainViewport:not(:has(.workspaceSidebarCollapsed)) .edxSiteFooter {
+    margin-left: calc(var(--edx-shell-inset-x) + clamp(176px, 18vw, 252px) + var(--edx-shell-gap)) !important;
+    width: calc(100% - (var(--edx-shell-inset-x) + clamp(176px, 18vw, 252px) + var(--edx-shell-gap))) !important;
+  }
+}
+
+[data-edx-theme="dark"] .edxSiteFooterInner {
+  border-top-color: transparent;
+  background: transparent;
+}
+
+.edxFooterRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.edxFooterRowSplit {
+  justify-content: space-between;
+}
+
+.edxFooterNav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.edxFooterNav a {
+  color: var(--text, #424242);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.edxFooterNav a:hover {
+  text-decoration: underline;
+}
+
+.edxFooterSocial {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.edxFooterSocial a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  border: 1px solid var(--line, #d1d1d1);
+  color: var(--text, #424242);
+  text-decoration: none;
+  transition: background-color 0.14s ease, transform 0.12s ease;
+}
+
+.edxFooterSocial a:hover {
+  background: rgba(0, 0, 0, 0.04);
+  transform: translateY(-1px);
+}
+
+[data-edx-theme="dark"] .edxFooterSocial a:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.edxFooterMeta {
+  font-size: 0.72rem;
+  color: var(--muted, #777);
+}
+
+.edxFooterKicker {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted, #707070);
+  margin: 0 0 6px;
+}

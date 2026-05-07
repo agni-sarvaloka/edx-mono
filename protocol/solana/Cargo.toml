@@ -1,0 +1,8 @@
+[workspace]
+members = [
+  "programs/governance",
+  "programs/market_registry",
+  "programs/treasury",
+  "programs/reporter_attribution"
+]
+resolver = "2"

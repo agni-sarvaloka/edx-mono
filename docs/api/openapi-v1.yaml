@@ -1,0 +1,370 @@
+openapi: 3.1.0
+info:
+  title: EDX Public API
+  version: 1.0.0
+  description: |
+    EDX ecosystem API for market curation, governance, reporting, and treasury visibility.
+servers:
+  - url: https://api.edx.ecosystem/v1
+    description: Production
+  - url: https://staging-api.edx.ecosystem/v1
+    description: Staging
+tags:
+  - name: Markets
+  - name: Governance
+  - name: Reporters
+  - name: Treasury
+  - name: Docs
+security:
+  - bearerAuth: []
+paths:
+  /markets/proposals:
+    post:
+      tags: [Markets]
+      summary: Create market proposal
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateMarketProposalRequest"
+      responses:
+        "201":
+          description: Proposal created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MarketProposal"
+  /markets/proposals/{proposalId}:
+    get:
+      tags: [Markets]
+      summary: Get market proposal
+      parameters:
+        - $ref: "#/components/parameters/ProposalId"
+      responses:
+        "200":
+          description: Proposal details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MarketProposal"
+  /markets:
+    get:
+      tags: [Markets]
+      summary: List markets
+      parameters:
+        - in: query
+          name: status
+          schema:
+            type: string
+            enum: [Draft, Proposed, Approved, Listed, Paused, Settled]
+      responses:
+        "200":
+          description: Market list
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/Market"
+  /governance/proposals:
+    post:
+      tags: [Governance]
+      summary: Submit governance proposal
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateGovernanceProposalRequest"
+      responses:
+        "201":
+          description: Governance proposal created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GovernanceProposal"
+  /governance/proposals/{proposalId}/vote:
+    post:
+      tags: [Governance]
+      summary: Cast vote on proposal
+      parameters:
+        - $ref: "#/components/parameters/ProposalId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/VoteRequest"
+      responses:
+        "200":
+          description: Vote accepted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/VoteReceipt"
+  /reporters/content:
+    post:
+      tags: [Reporters]
+      summary: Publish reporter content metadata
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateContentRequest"
+      responses:
+        "201":
+          description: Content accepted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReporterContent"
+  /reporters/{reporterId}/scores:
+    get:
+      tags: [Reporters]
+      summary: Get reporter score summary
+      parameters:
+        - $ref: "#/components/parameters/ReporterId"
+      responses:
+        "200":
+          description: Score summary
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReporterScoreSummary"
+  /treasury/reserves:
+    get:
+      tags: [Treasury]
+      summary: View treasury reserve balances
+      responses:
+        "200":
+          description: Reserve balances
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TreasuryReserves"
+  /treasury/epochs/{epochId}/distribution:
+    get:
+      tags: [Treasury]
+      summary: View epoch distribution
+      parameters:
+        - in: path
+          name: epochId
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        "200":
+          description: Epoch distribution breakdown
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EpochDistribution"
+  /docs/search:
+    get:
+      tags: [Docs]
+      summary: Search EDX docs index
+      parameters:
+        - in: query
+          name: q
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Search results
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/DocSearchResult"
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  parameters:
+    ProposalId:
+      in: path
+      name: proposalId
+      required: true
+      schema:
+        type: string
+    ReporterId:
+      in: path
+      name: reporterId
+      required: true
+      schema:
+        type: string
+  schemas:
+    CreateMarketProposalRequest:
+      type: object
+      required: [title, description, benchmarkSet, executionChains]
+      properties:
+        title:
+          type: string
+        description:
+          type: string
+        benchmarkSet:
+          type: array
+          items:
+            type: string
+        executionChains:
+          type: array
+          items:
+            type: string
+    MarketProposal:
+      type: object
+      properties:
+        proposalId:
+          type: string
+        status:
+          type: string
+          enum: [Draft, Proposed, Approved, Rejected, Executed]
+        proposer:
+          type: string
+        benchmarkSet:
+          type: array
+          items:
+            type: string
+    Market:
+      type: object
+      properties:
+        marketId:
+          type: string
+        proposalId:
+          type: string
+        status:
+          type: string
+        chainMap:
+          type: object
+          additionalProperties:
+            type: string
+    CreateGovernanceProposalRequest:
+      type: object
+      required: [title, payloadUri]
+      properties:
+        title:
+          type: string
+        payloadUri:
+          type: string
+        forumThreadUrl:
+          type: string
+    GovernanceProposal:
+      type: object
+      properties:
+        proposalId:
+          type: string
+        status:
+          type: string
+        votingStartsAt:
+          type: string
+          format: date-time
+        votingEndsAt:
+          type: string
+          format: date-time
+    VoteRequest:
+      type: object
+      required: [choice, votingPower]
+      properties:
+        choice:
+          type: string
+          enum: [For, Against, Abstain]
+        votingPower:
+          type: string
+    VoteReceipt:
+      type: object
+      properties:
+        proposalId:
+          type: string
+        voter:
+          type: string
+        choice:
+          type: string
+        votingPower:
+          type: string
+        txHash:
+          type: string
+    CreateContentRequest:
+      type: object
+      required: [marketId, contentType, uri, benchmarks]
+      properties:
+        marketId:
+          type: string
+        contentType:
+          type: string
+          enum: [article, post, media]
+        uri:
+          type: string
+        benchmarks:
+          type: array
+          items:
+            type: string
+    ReporterContent:
+      type: object
+      properties:
+        contentId:
+          type: string
+        reporterId:
+          type: string
+        marketId:
+          type: string
+        status:
+          type: string
+    ReporterScoreSummary:
+      type: object
+      properties:
+        reporterId:
+          type: string
+        currentEpoch:
+          type: integer
+          format: int64
+        totalScore:
+          type: number
+          format: double
+        estimatedPayout:
+          type: string
+    TreasuryReserves:
+      type: object
+      properties:
+        totalValueUsd:
+          type: number
+          format: double
+        buckets:
+          type: object
+          additionalProperties:
+            type: number
+            format: double
+    EpochDistribution:
+      type: object
+      properties:
+        epochId:
+          type: integer
+          format: int64
+        netFees:
+          type: number
+          format: double
+        pools:
+          type: object
+          additionalProperties:
+            type: number
+            format: double
+    DocSearchResult:
+      type: object
+      properties:
+        title:
+          type: string
+        path:
+          type: string
+        snippet:
+          type: string

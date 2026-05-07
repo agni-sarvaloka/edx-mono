@@ -1,0 +1,162 @@
+.edxGeoBrandCluster {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.edxGeoBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+  position: relative;
+}
+
+/* Globe + selector read as one control: outer stroke, segmented interior */
+.edxGeoBadge:has(.edxGeoBadgeSelect) {
+  gap: 0;
+  align-items: stretch;
+  box-sizing: border-box;
+  min-height: 24px;
+  height: 24px;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.edxGeoBadgeMark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.52);
+  flex-shrink: 0;
+}
+
+.edxGeoBadge:has(.edxGeoBadgeSelect) .edxGeoBadgeMark {
+  padding: 0 3px 0 8px;
+  align-self: stretch;
+}
+
+.protocolTop .edxGeoBadgeMark {
+  color: rgba(0, 0, 0, 0.42);
+}
+
+.edxGeoBadgeIso {
+  font-size: 0.58rem;
+  font-weight: 750;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.65);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  line-height: 1;
+}
+
+.protocolTop .edxGeoBadgeIso {
+  color: rgba(0, 0, 0, 0.55);
+}
+
+/* Compact uppercase value + caret inside the segmented region */
+.edxGeoBadgeSelect {
+  appearance: none;
+  margin: 0;
+  padding: 0 14px 0 4px;
+  border-radius: 0;
+  font: inherit;
+  font-size: 0.5625rem;
+  font-weight: 750;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  max-width: 86px;
+  line-height: 1;
+  min-height: 0;
+  height: 100%;
+  align-self: stretch;
+  box-sizing: border-box;
+  border: none !important;
+  border-left: 1px solid transparent;
+  background-color: transparent !important;
+  background-image: linear-gradient(45deg, transparent 50%, rgba(255, 255, 255, 0.45) 50%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.45) 50%, transparent 50%);
+  background-position: calc(100% - 5px) 50%, calc(100% - 3px) 50%;
+  background-size: 3px 3px, 3px 3px;
+  background-repeat: no-repeat;
+}
+
+.edxGeoBadgeSelect:hover {
+  background-color: rgba(255, 255, 255, 0.04) !important;
+}
+
+/* Dark app headers */
+header.topbar .edxGeoBrandCluster .edxGeoBadge:has(.edxGeoBadgeSelect) {
+  color-scheme: dark;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: transparent;
+}
+
+header.topbar .edxGeoBrandCluster .edxGeoBadgeSelect.edxGeoBadgeSelect {
+  color: #fafafa !important;
+  -webkit-text-fill-color: #fafafa !important;
+  border-left-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+header.topbar .edxGeoBrandCluster .edxGeoBadge:has(.edxGeoBadgeSelect):hover {
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+header.topbar .edxGeoBrandCluster .edxGeoBadgeSelect.edxGeoBadgeSelect option {
+  background-color: #2a2a2a !important;
+  color: #f6f6f6 !important;
+}
+
+.edxGeoBadge:has(.edxGeoBadgeSelect):focus-within {
+  outline: 2px solid rgba(255, 255, 255, 0.42);
+  outline-offset: 1px;
+}
+
+.edxGeoBadge:has(.edxGeoBadgeSelect) .edxGeoBadgeSelect:focus-visible {
+  outline: none;
+}
+
+/* Protocol landing (light bar) */
+.protocolTop .edxGeoBrandCluster .edxGeoBadge:has(.edxGeoBadgeSelect) {
+  color-scheme: light;
+  border: 1px solid rgba(0, 0, 0, 0.18);
+  background: transparent;
+}
+
+.protocolTop .edxGeoBrandCluster .edxGeoBadgeSelect.edxGeoBadgeSelect {
+  color: #222222 !important;
+  -webkit-text-fill-color: #222222 !important;
+  border-left-color: rgba(0, 0, 0, 0.12) !important;
+  background-image: linear-gradient(45deg, transparent 50%, rgba(0, 0, 0, 0.5) 50%),
+    linear-gradient(135deg, rgba(0, 0, 0, 0.5) 50%, transparent 50%) !important;
+  background-position: calc(100% - 5px) 50%, calc(100% - 3px) 50% !important;
+  background-size: 3px 3px, 3px 3px !important;
+}
+
+.protocolTop .edxGeoBrandCluster .edxGeoBadge:has(.edxGeoBadgeSelect):hover {
+  border-color: rgba(0, 0, 0, 0.28);
+}
+
+.protocolTop .edxGeoBrandCluster .edxGeoBadgeSelect.edxGeoBadgeSelect:hover {
+  background-color: rgba(0, 0, 0, 0.04) !important;
+}
+
+.protocolTop .edxGeoBrandCluster .edxGeoBadgeSelect.edxGeoBadgeSelect option {
+  background-color: #ffffff !important;
+  color: #1f1f1f !important;
+}
+
+.protocolTop .edxGeoBadge:has(.edxGeoBadgeSelect):focus-within {
+  outline: 2px solid rgba(0, 0, 0, 0.28);
+  outline-offset: 1px;
+}
+
+/* Tight optical alignment beside brand + utility chrome row */
+html body.edx-with-utility-chrome header.topbar .edxGeoBadge:not(:has(.edxGeoBadgeSelect)) {
+  align-items: center !important;
+}
+
+html body.edx-with-utility-chrome header.topbar .edxGeoBadgeMark svg {
+  vertical-align: middle;
+}

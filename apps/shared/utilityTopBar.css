@@ -1,0 +1,442 @@
+/* Slim site chrome above app headers — wireframe, grayscale, icon + label chips */
+
+:root {
+  /* Slim utility strip — intentionally shorter than the main app header below */
+  --edx-utility-h: 36px;
+  /* Main app header band is 2× the utility strip height */
+  --edx-app-topbar-h: calc(2 * var(--edx-utility-h));
+  /* Combined sticky offset for rails/sidebars below both chrome rows */
+  --edx-chrome-stack-h: calc(var(--edx-utility-h) + var(--edx-app-topbar-h));
+  /*
+   * Vertical padding inside the taller app header (controls ~30px tall).
+   */
+  --edx-app-topbar-pad-y: 6px;
+}
+
+.edxUtilityTopBar {
+  position: relative;
+  top: auto;
+  z-index: 72;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  flex-shrink: 0;
+  min-height: var(--edx-utility-h);
+  background: #262626;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.edxUtilityTopBarInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  row-gap: 6px;
+  box-sizing: border-box;
+  min-height: 0;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: max(env(safe-area-inset-left, 0px), var(--page-pad-x, 16px));
+  padding-right: max(env(safe-area-inset-right, 0px), var(--page-pad-x, 16px));
+  max-width: none;
+}
+
+.edxUtilityCluster {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.edxUtilityShoutbar {
+  flex: 1 1 auto;
+  min-width: 180px;
+  max-width: 52vw;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  overflow: hidden;
+  padding: 0 6px;
+  gap: 8px;
+}
+
+.edxUtilityShoutLead {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  min-width: 20px;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.edxUtilityShoutViewport {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.edxUtilityShoutbarTrack {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  min-width: max-content;
+  white-space: nowrap;
+  animation: edxShoutMarquee 36s linear infinite;
+}
+
+@keyframes edxShoutMarquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.edxUtilityShoutItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.68rem;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.edxUtilityShoutItem:not(:last-child)::after {
+  content: "•";
+  color: rgba(255, 255, 255, 0.38);
+  margin-left: 2px;
+}
+
+/* Icon + visible label, wireframe stroke */
+.edxUtilityChip {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  min-height: 26px;
+  margin: 0;
+  padding: 3px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.02);
+  color: rgba(255, 255, 255, 0.9);
+  cursor: pointer;
+  text-decoration: none;
+  flex-shrink: 0;
+  font: inherit;
+  line-height: 1.25;
+}
+
+.edxUtilityChip svg {
+  flex-shrink: 0;
+  color: rgba(255, 255, 255, 0.88);
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  border-radius: 999px;
+}
+
+.edxUtilityChip:hover {
+  color: rgba(255, 255, 255, 0.98);
+  border-color: rgba(255, 255, 255, 0.32);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.edxUtilityChip:hover svg {
+  color: rgba(255, 255, 255, 0.96);
+}
+
+.edxUtilityChip:focus-visible {
+  outline: 1px solid rgba(255, 255, 255, 0.5);
+  outline-offset: 2px;
+}
+
+.edxUtilityChipPlain {
+  border: none;
+  background: transparent;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.edxUtilityChipPlain:hover {
+  border: none;
+  background: transparent;
+}
+
+.edxUtilityChipLabel {
+  font-size: 0.68rem;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.edxUtilityLangWrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 26px;
+  padding: 3px 5px 3px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.02);
+  color: rgba(255, 255, 255, 0.88);
+  flex-shrink: 0;
+}
+
+.edxUtilityLangWrap svg {
+  flex-shrink: 0;
+  opacity: 0.9;
+}
+
+.edxUtilityLangHeading {
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.03em;
+  color: rgba(255, 255, 255, 0.72);
+  white-space: nowrap;
+}
+
+.edxUtilitySelectLabeled {
+  appearance: none;
+  margin: 0;
+  padding: 2px 26px 2px 8px;
+  min-height: 22px;
+  border: none;
+  border-left: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 0 3px 3px 0;
+  background: transparent;
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.92);
+  cursor: pointer;
+  max-width: min(148px, 38vw);
+  line-height: 1.25;
+  background-image: linear-gradient(45deg, transparent 50%, rgba(255, 255, 255, 0.45) 50%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.45) 50%, transparent 50%);
+  background-position: calc(100% - 9px) calc(50% + 1px), calc(100% - 6px) calc(50% + 1px);
+  background-size: 3.5px 3.5px, 3.5px 3.5px;
+  background-repeat: no-repeat;
+}
+
+.edxUtilitySelectLabeled:hover {
+  color: rgba(255, 255, 255, 0.98);
+}
+
+.edxUtilityLangWrapPlain {
+  border: none;
+  background: transparent;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.edxUtilityLangWrapPlain .edxUtilitySelectLabeled {
+  border-left: none;
+  padding-left: 2px;
+}
+
+
+.edxUtilityMenuShell {
+  position: relative;
+  display: inline-flex;
+}
+
+.edxUtilityFlyout {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  width: min(300px, 92vw);
+  z-index: 85;
+  padding: 10px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: #2a2a2a;
+}
+
+.edxUtilityFlyout.edxUtilityFlyoutFixed {
+  position: fixed;
+  top: calc(var(--edx-utility-h) + 8px);
+  right: max(env(safe-area-inset-right, 0px), var(--page-pad-x, 16px));
+  width: min(280px, 92vw);
+}
+
+.edxUtilityFlyoutHead {
+  margin: 0 0 6px;
+  font-size: 0.78rem;
+  font-weight: 750;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.edxUtilityFlyoutBody {
+  margin: 0;
+  font-size: 0.72rem;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.edxUtilityFlyoutLink {
+  color: rgba(255, 255, 255, 0.82);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.edxUtilityFlyout .edxUtilityFieldLabel {
+  display: block;
+  font-size: 0.62rem;
+  font-weight: 750;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.52);
+  margin: 12px 0 6px;
+}
+
+.edxUtilityFlyout .edxUtilityFieldLabel:first-child {
+  margin-top: 0;
+}
+
+.edxUtilitySegRow {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.edxUtilitySegBtn {
+  margin: 0;
+  flex: 1;
+  min-width: 72px;
+  padding: 5px 7px;
+  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: transparent;
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 0.66rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.edxUtilitySegBtn:hover {
+  border-color: rgba(255, 255, 255, 0.28);
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.edxUtilitySegBtnActive {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border-color: rgba(255, 255, 255, 0.32) !important;
+  color: #f0f0f0 !important;
+}
+
+.edxUtilityCheckRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.edxUtilityHint {
+  margin: 10px 0 0;
+  font-size: 0.65rem;
+  line-height: 1.35;
+  color: rgba(255, 255, 255, 0.48);
+}
+
+.edxUtilityFlyout input[type="checkbox"] {
+  accent-color: #9a9a9a;
+  width: 14px;
+  height: 14px;
+}
+
+/* Primary app header sits below utility strip when both sticky */
+body.edx-with-utility-chrome main.page > header.topbar:first-of-type,
+body.edx-with-utility-chrome .page > header.topbar:first-of-type {
+  top: 0 !important;
+}
+
+/* Theme: darken shared tokens used across EDX app shells */
+html[data-edx-theme="dark"] {
+  color-scheme: dark;
+}
+html[data-edx-theme="dark"] :root {
+  --bg: #141414;
+  --panel: #1c1c1c;
+  --text: #ececec;
+  --muted: #9a9a9a;
+  --line: #3a3a3a;
+  --line-2: #474747;
+}
+
+/* Font scaling */
+html.edx-font-sm body {
+  font-size: 93.75%;
+}
+html.edx-font-md body {
+  font-size: 100%;
+}
+html.edx-font-lg body {
+  font-size: 112.5%;
+}
+
+html.edx-pref-reduce-motion *,
+html.edx-pref-reduce-motion *::before,
+html.edx-pref-reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+@media (max-width: 560px) {
+  .edxUtilityTopBarInner {
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    row-gap: 8px;
+  }
+
+  .edxUtilityCluster {
+    justify-content: flex-start;
+    gap: 8px;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .edxUtilityShoutbar {
+    display: none;
+  }
+
+  .edxUtilityCluster:last-of-type {
+    justify-content: flex-end;
+    flex: 1 1 auto;
+  }
+
+  .edxUtilityChip {
+    gap: 5px;
+    padding: 2px 8px;
+    min-height: 23px;
+  }
+
+  .edxUtilityChipLabel {
+    font-size: 0.64rem;
+  }
+
+  .edxUtilityLangHeading {
+    font-size: 0.64rem;
+  }
+
+  .edxUtilityLangWrap {
+    gap: 5px;
+    padding: 2px 4px 2px 8px;
+    min-height: 23px;
+  }
+
+  .edxUtilitySelectLabeled {
+    font-size: 0.64rem;
+    padding: 2px 24px 2px 8px;
+    max-width: min(132px, 44vw);
+  }
+}

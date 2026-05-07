@@ -1,0 +1,193 @@
+/* Wireframe-style header search — no fill blocks, stroke only */
+.edxHeaderSearchRoot {
+  flex: 0 1 auto;
+  width: clamp(120px, 16vw, 200px);
+  display: flex;
+  align-items: center;
+  position: relative;
+  z-index: 74;
+}
+
+.edxHeaderSearchBox {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 7px;
+  border-radius: 4px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: rgba(255, 255, 255, 0.9);
+  box-sizing: border-box;
+  min-height: 26px;
+}
+
+/* Align with utility strip / adjacent header controls (~30px) */
+body.edx-with-utility-chrome header.topbar .edxHeaderSearchRoot {
+  align-self: center;
+}
+
+body.edx-with-utility-chrome header.topbar .edxHeaderSearchBox {
+  min-height: 28px !important;
+  padding: 3px 8px !important;
+  border-radius: 4px !important;
+}
+
+.edxHeaderSearchBox:focus-within {
+  border-color: rgba(255, 255, 255, 0.38);
+}
+
+.edxHeaderSearchBox svg {
+  flex-shrink: 0;
+  opacity: 0.85;
+  color: currentColor;
+}
+
+.edxHeaderSearchInput {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: inherit;
+  font-size: 0.72rem;
+  padding: 0;
+  min-width: 0;
+}
+
+.edxHeaderSearchInput::placeholder {
+  color: rgba(255, 255, 255, 0.38);
+}
+
+.edxHeaderSearchClear {
+  width: 22px;
+  height: 22px;
+  border-radius: 3px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  cursor: pointer;
+  color: inherit;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.edxHeaderSearchClear:hover {
+  border-color: rgba(255, 255, 255, 0.32);
+}
+
+.edxHeaderSearchClear:focus-visible {
+  outline: 1px solid rgba(255, 255, 255, 0.45);
+  outline-offset: 1px;
+}
+
+.edxHeaderSearchDropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  width: min(520px, calc(100vw - 24px));
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(14, 18, 24, 0.98);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.44);
+}
+
+.edxHeaderSearchSection + .edxHeaderSearchSection {
+  margin-top: 10px;
+}
+
+.edxHeaderSearchSectionTitle {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 0.63rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.56);
+}
+
+.edxHeaderFilterRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.edxHeaderFilterChip {
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.02);
+  color: rgba(255, 255, 255, 0.84);
+  font-size: 0.68rem;
+  cursor: pointer;
+}
+
+.edxHeaderFilterChip:hover {
+  border-color: rgba(255, 255, 255, 0.32);
+}
+
+.edxHeaderFilterChipActive {
+  background: rgba(92, 160, 255, 0.16);
+  border-color: rgba(92, 160, 255, 0.58);
+  color: rgba(218, 235, 255, 0.98);
+}
+
+.edxHeaderTopicGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.edxHeaderTopicChip {
+  min-height: 34px;
+  padding: 0 9px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.015);
+  color: rgba(245, 245, 245, 0.94);
+  font-size: 0.71rem;
+  cursor: pointer;
+}
+
+.edxHeaderTopicChip:hover {
+  border-color: rgba(120, 180, 255, 0.46);
+  background: rgba(120, 180, 255, 0.08);
+}
+
+.edxHeaderTopicIcon {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.03);
+  color: rgba(229, 235, 255, 0.94);
+}
+
+.edxHeaderTopicEmpty {
+  grid-column: 1 / -1;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px dashed rgba(255, 255, 255, 0.16);
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.7rem;
+}
+
+@media (max-width: 900px) {
+  .edxHeaderSearchDropdown {
+    left: auto;
+    right: 0;
+    width: min(420px, calc(100vw - 16px));
+  }
+
+  .edxHeaderTopicGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

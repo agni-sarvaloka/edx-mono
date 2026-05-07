@@ -1,0 +1,1404 @@
+@import "../../console/app/globals.css";
+
+/* === Global density + non-card visual system === */
+:root {
+  --page-pad-x: clamp(12px, 1.8vw, 26px);
+  --page-pad-bottom: clamp(16px, 2.2vw, 28px);
+}
+
+.page {
+  padding-top: 8px;
+}
+
+.topbar {
+  margin-bottom: 6px;
+  padding: 5px 6px;
+  background: rgba(244, 244, 244, 0.72);
+  box-shadow: none !important;
+}
+
+.workspaceShell {
+  gap: clamp(6px, 0.9vw, 10px);
+  margin-top: 4px;
+}
+
+.panel,
+.kpi,
+.resultCard,
+.panelSubtle,
+.tableWrap,
+.metricList > li,
+.feedList > li,
+.policyList > li {
+  background: rgba(255, 255, 255, 0.5) !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 10px;
+}
+
+.panel {
+  padding: 8px 9px;
+  margin-top: 4px;
+}
+
+.panel + .panel {
+  margin-top: 4px;
+}
+
+.kpis {
+  gap: 6px;
+  margin: 8px 0;
+}
+
+.kpi {
+  padding: 6px 7px;
+}
+
+.metricList,
+.feedList,
+.policyList,
+.sidebarStack {
+  gap: 7px;
+}
+
+.metricList > li,
+.feedList > li,
+.policyList > li {
+  padding: 8px 9px;
+}
+
+.sectionTitle {
+  margin-bottom: 6px;
+}
+
+.actions {
+  margin-top: 7px;
+  gap: 6px;
+}
+
+.grid,
+.opsGrid,
+.resultGrid {
+  gap: 8px;
+}
+
+.table {
+  font-size: 0.8rem;
+}
+
+.table th,
+.table td,
+.miniTable td,
+.miniTable th {
+  padding: 5px 4px;
+}
+
+.menuDropdown,
+.menuDropdown.menuLauncherShell {
+  box-shadow: 0 8px 24px rgba(90, 90, 90, 0.12) !important;
+}
+
+.menuDropdown.menuLauncherShell {
+  gap: 8px;
+  padding: 7px;
+}
+
+.menuLauncherGrid {
+  gap: 5px;
+}
+
+.menuAppTile {
+  gap: 5px;
+  padding: 8px 5px;
+  border-radius: 9px;
+}
+
+.menuAppIcon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+}
+
+.tab,
+.menuItem,
+.menuButton,
+.walletControl,
+.walletControlButton,
+.walletControlIcon,
+.walletShiftItem,
+.headerAvatar,
+.brand {
+  border: none !important;
+  box-shadow: none !important;
+}
+
+input,
+select,
+textarea,
+button {
+  border: none !important;
+  box-shadow: none !important;
+}
+
+button:hover,
+.menuItem:hover,
+.menuAppTile:hover {
+  transform: none;
+}
+
+.walletPopup,
+.walletPopupSection button {
+  box-shadow: 0 10px 24px rgba(90, 90, 90, 0.14) !important;
+}
+
+@media (max-width: 900px) {
+  .page {
+    padding-top: 6px;
+  }
+
+  .workspaceShell {
+    gap: 6px;
+  }
+
+  .panel,
+  .metricList > li,
+  .feedList > li,
+  .policyList > li {
+    padding: 7px 8px;
+  }
+}
+
+
+/* === Strong anti-card overrides (app-wide) === */
+:is(.panel,.kpi,.resultCard,.panelSubtle,.tableWrap,.metricList > li,.feedList > li,.policyList > li,.delegatesSummaryCard,.delegatesMapShell,.delegatesMapViewport,.delegatesFiltersMeta,.delegatesCard,.delegatesEmptyState,.delegatesPaginationMeta,.delegatesListCard,.delegatesGuidePopup,.delegatesGuideList li,.delegatesBecomePanel,.menuDropdown,.menuDropdownGrid,.walletPopup,.walletPopupSection button,.walletControl,.walletControlButton,.walletControlIcon,.walletShiftItem,.menuButton,.menuItem,.tab,.headerAvatar,.brand) {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+:is(.panel,.kpi,.resultCard,.panelSubtle,.tableWrap,.metricList > li,.feedList > li,.policyList > li,.delegatesSummaryCard,.delegatesMapShell,.delegatesMapViewport,.delegatesFiltersMeta,.delegatesCard,.delegatesEmptyState,.delegatesPaginationMeta,.delegatesListCard,.delegatesGuidePopup,.delegatesGuideList li,.delegatesBecomePanel) {
+  background: rgba(255, 255, 255, 0.42) !important;
+  border-radius: 8px !important;
+}
+
+.workspaceSidebar,
+.workspaceRail,
+.workspaceCenter {
+  gap: 6px;
+}
+
+.workspaceShell .panel {
+  backdrop-filter: none;
+}
+
+.delegatesTopGrid,
+.delegatesSummaryRow,
+.delegatesFiltersBar,
+.delegatesCardGrid {
+  gap: 8px !important;
+}
+
+.delegatesFiltersBar {
+  margin-top: 8px;
+}
+
+.delegatesMapShell,
+.delegatesGuidePopup,
+.delegatesCard,
+.delegatesSummaryCard {
+  padding: 8px !important;
+}
+
+.delegatesMapViewport {
+  background: rgba(255, 255, 255, 0.38) !important;
+}
+
+/* Header spacing — same bar height tokens; tighter gaps / 32px controls */
+.topbar {
+  padding: var(--edx-app-topbar-pad-y, 6px) 10px;
+  min-height: var(--edx-app-topbar-h, 64px);
+}
+
+.brand {
+  margin-right: 10px;
+}
+
+.topbarRight {
+  gap: 7px;
+  row-gap: 6px;
+}
+
+.topbarRight > * {
+  flex-shrink: 0;
+}
+
+.menuWrap,
+.walletControlWrap {
+  margin-left: 2px;
+  margin-right: 2px;
+}
+
+.menuButton,
+.headerAvatar {
+  width: 32px;
+  height: 32px;
+}
+
+@media (max-width: 900px) {
+  .topbar {
+    padding: var(--edx-app-topbar-pad-y, 6px) 8px;
+    min-height: var(--edx-app-topbar-h, 64px);
+  }
+
+  .brand {
+    margin-right: 8px;
+  }
+
+  .topbarRight {
+    gap: 7px;
+    row-gap: 6px;
+  }
+}
+
+
+/* Header color override */
+.topbar {
+  background: #ffffff !important;
+}
+
+/* Full-bleed top header override */
+.page {
+  padding-top: 0 !important;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: calc(100% + (var(--page-pad-x) * 2));
+  margin-left: calc(var(--page-pad-x) * -1);
+  margin-right: calc(var(--page-pad-x) * -1);
+  margin-top: 0 !important;
+  border-radius: 0 !important;
+}
+
+
+/* Inverted gray header theme */
+.topbar {
+  background: #d5d5d5 !important;
+  color: #2f2f2f !important;
+}
+
+.topbar .brand,
+.topbar .brandCore,
+.topbar .brandApp,
+.topbar .brandDivider,
+.topbar .menuButton,
+.topbar .menuButton svg,
+.topbar .headerAvatar,
+.topbar .headerAvatar svg,
+.topbar .walletControl,
+.topbar .walletControlButton,
+.topbar .walletControlAddress,
+.topbar .walletSpectreValue,
+.topbar .walletSpectreBadge,
+.topbar .walletControlIcon,
+.topbar .walletControlAction,
+.topbar .walletShiftItem,
+.topbar button,
+.topbar a,
+.topbar span {
+  color: #2f2f2f !important;
+}
+
+.topbar .menuButton,
+.topbar .headerAvatar,
+.topbar .walletControl,
+.topbar .walletControlButton,
+.topbar .walletControlIcon,
+.topbar .walletShiftItem,
+.topbar .walletSpectreBadge {
+  background: #c8c8c8 !important;
+}
+
+
+/* Dark gray header with white foreground */
+.topbar {
+  background: #3b3b3b !important;
+  color: #ffffff !important;
+}
+
+.topbar .brand,
+.topbar .brandCore,
+.topbar .brandApp,
+.topbar .menuButton,
+.topbar .menuButton svg,
+.topbar .headerAvatar,
+.topbar .headerAvatar svg,
+.topbar .walletControl,
+.topbar .walletControlButton,
+.topbar .walletControlAddress,
+.topbar .walletSpectreRow,
+.topbar .walletSpectreValue,
+.topbar .walletSpectreBadge,
+.topbar .walletControlIcon,
+.topbar .walletControlAction,
+.topbar .walletShiftItem,
+.topbar button,
+.topbar a,
+.topbar span {
+  color: #ffffff !important;
+}
+
+.topbar .brandDivider {
+  background: rgba(255, 255, 255, 0.5) !important;
+}
+
+.topbar .menuButton,
+.topbar .headerAvatar,
+.topbar .walletControl,
+.topbar .walletControlButton,
+.topbar .walletControlIcon,
+.topbar .walletShiftItem,
+.topbar .walletSpectreBadge {
+  background: #4a4a4a !important;
+}
+
+
+/* Header component blending on dark bar */
+.topbar {
+  background: #3a3a3a !important;
+  color: #f3f3f3 !important;
+}
+
+.topbar .brandCore,
+.topbar .brandApp {
+  color: #f5f5f5 !important;
+  letter-spacing: 0.12em;
+}
+
+.topbar .brandDivider {
+  background: rgba(255, 255, 255, 0.35) !important;
+}
+
+.topbar .menuButton,
+.topbar .headerAvatar,
+.topbar .walletControl,
+.topbar .walletControlButton,
+.topbar .walletControlIcon,
+.topbar .walletShiftItem,
+.topbar .walletSpectreBadge {
+  background: #4a4a4a !important;
+  border: 1px solid #5a5a5a !important;
+  color: #f4f4f4 !important;
+}
+
+.topbar .walletControl {
+  background: #444 !important;
+}
+
+.topbar .walletControlButton {
+  background: #4b4b4b !important;
+}
+
+.topbar .walletControlAddress,
+.topbar .walletSpectreValue,
+.topbar .walletSpectreBadge,
+.topbar .walletControlAction,
+.topbar .walletControlIcon,
+.topbar .walletShiftItem,
+.topbar .menuButton,
+.topbar .headerAvatar,
+.topbar .headerAvatar svg,
+.topbar .menuButton svg {
+  color: #f2f2f2 !important;
+}
+
+.topbar .walletControlAction {
+  border-left: 1px solid #5c5c5c !important;
+}
+
+.topbar .walletShiftItemActive {
+  background: #5a5a5a !important;
+  border-color: #696969 !important;
+}
+
+.topbar .menuButton:hover,
+.topbar .headerAvatar:hover,
+.topbar .walletControlButton:hover,
+.topbar .walletShiftItem:hover,
+.topbar button:hover {
+  background: #555 !important;
+  border-color: #666 !important;
+}
+
+.topbar .menuButton:focus-visible,
+.topbar .headerAvatar:focus-visible,
+.topbar .walletControlButton:focus-visible,
+.topbar .walletShiftItem:focus-visible,
+.topbar button:focus-visible,
+.topbar a:focus-visible {
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.22) !important;
+  outline: none !important;
+}
+
+
+/* Match New button and popups with dark header */
+.topbar .quickCreateTrigger {
+  background: #4a4a4a !important;
+  border: 1px solid #5a5a5a !important;
+  color: #f3f3f3 !important;
+}
+
+.topbar .quickCreateTrigger:hover {
+  background: #555 !important;
+  border-color: #666 !important;
+}
+
+.topbar .quickCreateMenu {
+  background: #434343 !important;
+  border: 1px solid #595959 !important;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.32) !important;
+}
+
+.topbar .quickCreateMenuItem {
+  background: #4b4b4b !important;
+  border: 1px solid #5f5f5f !important;
+  color: #f3f3f3 !important;
+}
+
+.topbar .quickCreateMenuItem:hover {
+  background: #585858 !important;
+  border-color: #6c6c6c !important;
+}
+
+.topbar .menuDropdown,
+.topbar .menuDropdown.menuLauncherShell {
+  background: #434343 !important;
+  border: 1px solid #595959 !important;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.32) !important;
+}
+
+.topbar .menuProtocolBanner {
+  background: #4b4b4b !important;
+  border: 1px solid #5f5f5f !important;
+  color: #f3f3f3 !important;
+}
+
+.topbar .menuProtocolBanner:hover {
+  background: #585858 !important;
+  border-color: #6c6c6c !important;
+  color: #f3f3f3 !important;
+  transform: translateY(-1px);
+}
+
+.topbar .menuProtocolBannerIconWrap {
+  background: #555 !important;
+  border: 1px solid #676767 !important;
+  color: #f4f4f4 !important;
+}
+
+.topbar .menuProtocolBannerKicker {
+  color: rgba(243, 243, 243, 0.72) !important;
+}
+
+.topbar .menuProtocolBannerHint {
+  color: rgba(243, 243, 243, 0.82) !important;
+}
+
+.topbar .menuProtocolBanner:focus-visible {
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.24) !important;
+}
+
+.topbar .menuAppTile {
+  background: #4b4b4b !important;
+  border: 1px solid #5f5f5f !important;
+  color: #f3f3f3 !important;
+}
+
+.topbar .menuAppTile:hover,
+.topbar .menuAppTileActive {
+  background: #585858 !important;
+  border-color: #6c6c6c !important;
+}
+
+.topbar .menuAppIcon {
+  background: #555 !important;
+  border: 1px solid #676767 !important;
+  color: #f4f4f4 !important;
+}
+
+.topbar .menuAppLabel {
+  color: #f3f3f3 !important;
+}
+
+
+/* Profile header back button */
+.topbar .profileBackButton {
+  margin: 0;
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid #5f5f5f !important;
+  background: #4a4a4a !important;
+  color: #f3f3f3 !important;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+}
+
+.topbar .profileBackButton:hover {
+  background: #555 !important;
+  border-color: #6b6b6b !important;
+}
+
+.topbar .profileBackButton:focus-visible {
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.24) !important;
+  outline: none !important;
+}
+
+
+/* Sidebar style aligned with header */
+.workspaceShell {
+  margin-top: 0 !important;
+  align-items: stretch;
+}
+
+.workspaceSidebar {
+  margin-top: 0 !important;
+  border-radius: 0 !important;
+  background: #3a3a3a !important;
+  color: #f3f3f3 !important;
+  min-height: calc(100vh - var(--edx-chrome-stack-h, 96px));
+  min-height: calc(100dvh - var(--edx-chrome-stack-h, 96px));
+  position: sticky;
+  top: var(--edx-chrome-stack-h, 96px);
+  align-self: stretch;
+  margin-left: calc(var(--page-pad-x) * -1);
+  padding-left: calc(var(--page-pad-x) + 8px);
+  box-shadow: none !important;
+}
+
+.workspaceSidebar .tab,
+.workspaceSidebar .tabActive,
+.workspaceSidebar button,
+.workspaceSidebar .sidebarToggleBtn,
+.workspaceSidebar .panel,
+.workspaceSidebar .panelSubtle {
+  background: #4a4a4a !important;
+  color: #f3f3f3 !important;
+  border: 1px solid #5f5f5f !important;
+  box-shadow: none !important;
+}
+
+.workspaceSidebar .tab:hover,
+.workspaceSidebar .tabActive,
+.workspaceSidebar button:hover {
+  background: #555 !important;
+  border-color: #6b6b6b !important;
+}
+
+.workspaceSidebar .sidebarNavLabel,
+.workspaceSidebar .sectionTitle,
+.workspaceSidebar .status,
+.workspaceSidebar p,
+.workspaceSidebar span {
+  color: #f3f3f3 !important;
+}
+
+.workspaceSidebar [aria-hidden="true"] {
+  color: #f3f3f3 !important;
+}
+
+@media (max-width: 900px) {
+  .workspaceSidebar {
+    position: static;
+    top: auto;
+    min-height: calc(100dvh - var(--edx-chrome-stack-h, 96px));
+    margin-left: calc(var(--page-pad-x) * -1);
+    margin-right: calc(var(--page-pad-x) * -1);
+    padding-left: calc(var(--page-pad-x) + 8px);
+    padding-right: calc(var(--page-pad-x) + 8px);
+  }
+}
+
+
+/* Sidebar visual hierarchy + consistent internals */
+.workspaceSidebar {
+  background: #4a4a4a !important; /* slightly lighter than header */
+  color: #f2f2f2 !important;
+  padding-top: 10px;
+  padding-right: 10px;
+  padding-bottom: 12px;
+}
+
+.workspaceSidebar .sidebarStack {
+  display: grid;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.workspaceSidebar .sidebarToggleBtn {
+  min-width: 40px !important;
+  width: 40px;
+  height: 40px !important;
+  border-radius: 8px !important;
+  padding: 0 !important;
+  background: #5a5a5a !important;
+  border: 1px solid #6a6a6a !important;
+  color: #f2f2f2 !important;
+}
+
+.workspaceSidebar .tab,
+.workspaceSidebar .tabActive {
+  min-height: 40px;
+  border-radius: 8px !important;
+  padding: 0 10px !important;
+  display: inline-flex;
+  align-items: center;
+  width: 100%;
+  background: #5a5a5a !important;
+  border: 1px solid #6a6a6a !important;
+  color: #f2f2f2 !important;
+}
+
+.workspaceSidebar .tab:hover,
+.workspaceSidebar .tabActive,
+.workspaceSidebar .sidebarToggleBtn:hover {
+  background: #666 !important;
+  border-color: #777 !important;
+}
+
+.workspaceSidebar .sidebarNavLabel {
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+/* collapsed rail alignment */
+.workspaceSidebar .tab > span {
+  min-height: 40px;
+}
+
+/* cleaner icon alignment for both states */
+.workspaceSidebar .tab [aria-hidden="true"],
+.workspaceSidebar .sidebarToggleBtn [aria-hidden="true"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #f2f2f2 !important;
+}
+
+/* Structural rail sidebar layout (reference-aligned) */
+.workspaceSidebar {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+}
+
+
+.workspaceSidebar .sidebarStack {
+  display: grid;
+  gap: 8px;
+  margin-top: 0;
+  align-content: start;
+}
+
+/* Collapsed rail: icon-only, centered, evenly sized cells */
+.workspaceSidebar .tab {
+  min-height: 42px;
+}
+
+.workspaceSidebar .tab > span {
+  min-height: 42px;
+}
+
+.workspaceSidebar .tab > span > span[aria-hidden="true"] {
+  width: 18px;
+  height: 18px;
+}
+
+.workspaceSidebar .sidebarToggleBtn {
+  min-width: 36px !important;
+  width: 36px;
+  height: 36px !important;
+}
+
+/* subtle section break similar to structural reference */
+.workspaceSidebar .sidebarStack::after {
+  content: "";
+  display: block;
+  margin-top: 10px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.22);
+}
+
+/* Keep expanded layout readable and consistent */
+.workspaceSidebar .sidebarNavLabel {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 900px) {
+  .workspaceSidebar {
+    display: block;
+  }
+
+  .workspaceSidebar .sidebarStack::after {
+    display: none;
+  }
+}
+
+/* FINAL: sidebar contrast fix */
+.workspaceSidebar {
+  background: #565656 !important; /* lighter than header */
+  color: #ffffff !important;
+}
+
+.workspaceSidebar,
+.workspaceSidebar *,
+.workspaceSidebar .tab,
+.workspaceSidebar .tabActive,
+.workspaceSidebar .sidebarNavLabel,
+.workspaceSidebar .sectionTitle,
+.workspaceSidebar .status,
+.workspaceSidebar p,
+.workspaceSidebar span,
+.workspaceSidebar svg,
+.workspaceSidebar button {
+  color: #ffffff !important;
+}
+
+.workspaceSidebar .tab,
+.workspaceSidebar .tabActive {
+  background: transparent !important;
+  border: none !important;
+}
+
+.workspaceSidebar .tab:hover,
+.workspaceSidebar .tabActive,
+.workspaceSidebar .sidebarToggleBtn:hover {
+  background: rgba(255, 255, 255, 0.18) !important;
+}
+
+.workspaceSidebar .sidebarToggleBtn {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border: none !important;
+  color: #ffffff !important;
+}
+
+
+/* Left nav rail only (.panel omitted so it stays dark); right rail uses .panel below */
+aside.workspaceSidebar {
+  background: #565656 !important;
+  color: #ffffff !important;
+}
+
+aside.workspaceSidebar * {
+  color: #ffffff !important;
+}
+
+/* Activity / metrics rail stays light — same as page content panels */
+aside.workspaceRail.panel {
+  background: rgba(255, 255, 255, 0.92) !important;
+  color: var(--text) !important;
+}
+
+aside.workspaceRail.panel * {
+  color: inherit !important;
+}
+
+aside.workspaceRail.panel .sectionTitle,
+aside.workspaceRail.panel .feedSource,
+aside.workspaceRail.panel .metricLabel {
+  color: var(--muted) !important;
+}
+
+aside.workspaceRail.panel .feedMessage,
+aside.workspaceRail.panel .metricValue,
+aside.workspaceRail.panel .status {
+  color: var(--text) !important;
+}
+
+aside.workspaceRail.panel .feedList > li,
+aside.workspaceRail.panel .metricList > li {
+  background: rgba(0, 0, 0, 0.04) !important;
+}
+
+/* Flush under header — remove body-colored strip above sidebar/workspace */
+.page > header.topbar,
+.page header.topbar {
+  margin-bottom: 0 !important;
+}
+
+.page > section.workspaceShell,
+.page section.workspaceShell {
+  margin-top: 0 !important;
+}
+
+/* Sidebar rail vs expanded: grid column widths come from shellGridStyle; avoid overlap */
+.workspaceSidebarCollapsed .tab,
+.workspaceSidebarCollapsed .tabActive {
+  justify-content: center !important;
+}
+
+.workspaceSidebarCollapsed .tab > span {
+  justify-content: center !important;
+}
+
+.workspaceSidebar:not(.workspaceSidebarCollapsed) .tab,
+.workspaceSidebar:not(.workspaceSidebarCollapsed) .tabActive {
+  justify-content: flex-start !important;
+}
+
+.workspaceSidebar:not(.workspaceSidebarCollapsed) .tab > span {
+  justify-content: flex-start !important;
+  width: 100%;
+}
+/* Sidebar collapse control: reserve top padding for the rail toggle row */
+.workspaceSidebar {
+  padding-top: var(--edx-app-topbar-h, 64px) !important;
+}
+
+@media (max-width: 900px) {
+  .workspaceSidebar {
+    padding-top: 10px !important;
+  }
+}
+
+/* SIDEBAR RAIL EDGE + JUNCTION FINAL */
+@media (min-width: 901px) {
+  /* Sidebar stacks above `.workspaceCenter` where columns meet. */
+  aside.workspaceSidebar {
+    z-index: 59 !important;
+    overflow: visible !important;
+  }
+  .workspaceShell > .workspaceCenter {
+    position: relative;
+    z-index: 0 !important;
+  }
+  section.workspaceShell {
+    overflow: visible !important;
+  }
+}
+
+/* symmetric horizontal inset — slim rail */
+.workspaceSidebar.workspaceSidebarCollapsed {
+  padding-left: 8px !important;
+  padding-right: 8px !important;
+}
+
+.workspaceSidebar:not(.workspaceSidebarCollapsed) {
+  padding-left: 11px !important;
+  padding-right: 11px !important;
+}
+
+/* collapse control (≤900px: relative toggle row; desktop: fixed in @media above) */
+.workspaceSidebar .sidebarRailToggle {
+  width: auto !important;
+  justify-content: center !important;
+  align-items: center !important;
+  margin: 0 !important;
+}
+
+.workspaceSidebar.workspaceSidebarCollapsed .sidebarStack {
+  margin-top: 0 !important;
+  justify-items: center;
+  gap: 6px !important;
+}
+
+/* Collapsed rail: square icon targets (not full-width rectangle highlights) */
+.workspaceSidebar.workspaceSidebarCollapsed .tab,
+.workspaceSidebar.workspaceSidebarCollapsed .tabActive {
+  width: 40px !important;
+  min-width: 40px !important;
+  max-width: 40px !important;
+  height: 40px !important;
+  min-height: 40px !important;
+  max-height: 40px !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+}
+
+.workspaceSidebar.workspaceSidebarCollapsed .tab > span {
+  width: 100%;
+  height: 100%;
+  min-height: 0 !important;
+  justify-content: center !important;
+  align-items: center !important;
+}
+
+.workspaceSidebar.workspaceSidebarCollapsed .tab > span > span[aria-hidden="true"] {
+  flex-shrink: 0;
+}
+
+@media (max-width: 900px) {
+  aside.workspaceSidebar {
+    z-index: auto;
+  }
+
+  .workspaceSidebar.workspaceSidebarCollapsed,
+  .workspaceSidebar:not(.workspaceSidebarCollapsed) {
+    padding-left: calc(var(--page-pad-x) + 8px) !important;
+    padding-right: calc(var(--page-pad-x) + 8px) !important;
+  }
+
+  .workspaceSidebar .sidebarRailToggle {
+    position: relative !important;
+    top: auto !important;
+    right: auto !important;
+    left: auto !important;
+    transform: none !important;
+    margin: 0 0 8px 0 !important;
+    justify-content: flex-end !important;
+  }
+}
+
+
+/* Rail collapse control: circular charcoal button + white glyph (portal uses `.sidebarRailTogglePortal` on body) */
+button.sidebarToggleBtn.sidebarToggleBtnRail,
+button.sidebarToggleBtnRail {
+  width: 30px !important;
+  height: 30px !important;
+  min-width: 30px !important;
+  max-width: 30px !important;
+  padding: 0 !important;
+  border-radius: 999px !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  background: #4a4a4a !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.42) !important;
+  color: #fafafa !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+.sidebarRailTogglePortal button.sidebarToggleBtnRail {
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.48) !important;
+}
+button.sidebarToggleBtn.sidebarToggleBtnRail svg,
+button.sidebarToggleBtnRail svg {
+  color: #fafafa !important;
+  stroke: #fafafa !important;
+}
+button.sidebarToggleBtn.sidebarToggleBtnRail:hover,
+button.sidebarToggleBtnRail:hover {
+  background: #565656 !important;
+  border-color: rgba(255, 255, 255, 0.32) !important;
+}
+
+
+
+/* Collapsed sidebar: hover tooltips via data-sidebar-tip */
+.workspaceSidebar.workspaceSidebarCollapsed {
+  overflow: visible !important;
+}
+.workspaceSidebar.workspaceSidebarCollapsed .sidebarStack > button.tab {
+  position: relative;
+  overflow: visible;
+}
+.workspaceSidebar.workspaceSidebarCollapsed .sidebarStack > button.tab::after {
+  content: attr(data-sidebar-tip);
+  position: absolute;
+  left: calc(100% + 12px);
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 6px 11px;
+  border-radius: 7px;
+  font-size: 0.79rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.14s ease, visibility 0.14s ease;
+  background: #2f2f2f;
+  color: #fafafa !important;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38);
+  z-index: 200;
+}
+.workspaceSidebar.workspaceSidebarCollapsed .sidebarStack > button.tab:hover::after,
+.workspaceSidebar.workspaceSidebarCollapsed .sidebarStack > button.tab:focus-visible::after {
+  opacity: 1;
+  visibility: visible;
+}
+/* hairline strip under sticky header */
+.page > header.topbar + section.workspaceShell {
+  margin-top: 0 !important;
+}
+
+header.topbar {
+  margin-bottom: 0 !important;
+}
+
+section.workspaceShell {
+  margin-top: 0 !important;
+}
+
+/* Factory — simple hero + steps + collapsible help */
+.factoryHero {
+  margin-bottom: 16px;
+}
+.factoryEyebrow {
+  margin: 0 0 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+}
+.factoryHeadline {
+  margin: 0 0 8px;
+  font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: #1f1f1f;
+  letter-spacing: -0.02em;
+}
+.factorySubhead {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: #444;
+  max-width: 42ch;
+}
+.factoryStepRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.factoryStepChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.75) !important;
+  border: 1px solid rgba(0, 0, 0, 0.08) !important;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #333;
+}
+.factoryStepNum {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: #2f2f2f;
+  color: #fafafa;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+.factoryStepLabel {
+  white-space: nowrap;
+}
+.factoryGuideActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.factoryGuideActionsHero {
+  margin-bottom: 14px;
+}
+.factoryHintLine {
+  margin: 0 0 14px;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: var(--muted);
+  max-width: 48ch;
+}
+.factoryDetails {
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  padding-top: 10px;
+  margin-top: 4px;
+}
+.factoryDetails > summary {
+  cursor: pointer;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #454545;
+  list-style: none;
+}
+.factoryDetails > summary::-webkit-details-marker {
+  display: none;
+}
+.factoryDetails > summary::after {
+  content: " ▸";
+  color: var(--muted);
+  font-weight: 600;
+}
+.factoryDetails[open] > summary::after {
+  content: " ▾";
+}
+.factoryDetailsBody {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.04);
+  font-size: 0.82rem;
+  line-height: 1.48;
+  color: #424242;
+}
+.factoryDetailsBody ul {
+  margin: 0;
+  padding-left: 1.15rem;
+}
+.factoryDetailsBody li {
+  margin-bottom: 8px;
+}
+.factoryInlineCode {
+  font-size: 0.82em;
+  background: rgba(0, 0, 0, 0.07);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+.factoryPrimaryAction {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 10px 16px !important;
+  border-radius: 9px !important;
+  font-weight: 700 !important;
+  font-size: 0.86rem !important;
+  letter-spacing: 0.03em !important;
+  text-decoration: none !important;
+  background: #2f2f2f !important;
+  color: #fafafa !important;
+  border: none !important;
+}
+.factoryPrimaryAction:hover {
+  background: #454545 !important;
+  color: #fff !important;
+}
+.factorySecondaryAction {
+  display: inline-flex !important;
+  align-items: center !important;
+  padding: 9px 14px !important;
+  border-radius: 9px !important;
+  font-weight: 600 !important;
+  font-size: 0.84rem !important;
+  text-decoration: none !important;
+  background: rgba(255, 255, 255, 0.92) !important;
+  color: #333 !important;
+  border: 1px solid #c4c4c4 !important;
+}
+.factorySecondaryAction:hover {
+  background: #f0f0f0 !important;
+  border-color: #a8a8a8 !important;
+}
+.workspaceShell > .workspaceCenter {
+  min-width: min(320px, 100%);
+}
+
+/* /new workspace — sidebar help + form intro */
+.factoryWorkspaceLead {
+  line-height: 1.48;
+  margin-bottom: 14px !important;
+}
+.workspaceSidebar.panel .factoryDetailsInSidebar {
+  border-top-color: rgba(255, 255, 255, 0.18) !important;
+  padding-top: 12px;
+}
+.workspaceSidebar.panel .factoryDetailsInSidebar > summary {
+  color: #fafafa !important;
+}
+.workspaceSidebar.panel .factoryDetailsInSidebar > summary::after {
+  color: rgba(255, 255, 255, 0.55);
+}
+.workspaceSidebar.panel .factoryDetailsInSidebar .factoryDetailsBody {
+  background: rgba(0, 0, 0, 0.22);
+  color: rgba(252, 252, 252, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.workspaceSidebar.panel .factoryDetailsInSidebar .factoryDetailsBody ul {
+  color: inherit;
+}
+.workspaceSidebar.panel .factoryDetailsInSidebar a {
+  color: #bde4ff !important;
+}
+.workspaceSidebar.panel .factoryDetailsInSidebar .factoryInlineCode {
+  background: rgba(0, 0, 0, 0.38);
+  color: #fefefe;
+}
+.factoryFormPanel .sectionTitle {
+  margin-bottom: 4px;
+}
+.factoryFormHint {
+  margin: 0 0 12px;
+  font-size: 0.875rem;
+  line-height: 1.42;
+  color: var(--muted);
+  max-width: 52ch;
+}
+
+.factoryLookupCard {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+}
+.factoryLookupTitle {
+  margin: 0 0 6px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+.factoryLookupId {
+  margin: 0 0 12px;
+  font-size: 0.8rem;
+  color: var(--muted);
+  font-family: ui-monospace, monospace;
+}
+.factoryLookupDl {
+  margin: 0 0 14px;
+  display: grid;
+  gap: 8px;
+  font-size: 0.875rem;
+}
+.factoryLookupDl dt {
+  margin: 0;
+  font-weight: 600;
+  color: var(--muted);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.factoryLookupDl dd {
+  margin: 2px 0 0;
+  color: #2a2a2a;
+  font-weight: 600;
+}
+.factoryLookupNext {
+  margin: 0 0 12px;
+  font-size: 0.875rem;
+  line-height: 1.48;
+  color: #3a3a3a;
+  max-width: 52ch;
+}
+.factoryLookupCta {
+  margin-top: 4px !important;
+}
+
+/* Wireframe topbar stroke look — sizing/padding delegated to chromeTopbarAlignment (+ wireframe combo rules) */
+body.edx-wireframe-topbar .page > header.topbar,
+body.edx-wireframe-topbar header.topbar {
+  align-items: center !important;
+  box-shadow: none !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+}
+
+/* Outline controls (shared); dimensions come from chromeTopbarAlignment when utility chrome is on */
+body.edx-wireframe-topbar .topbar .menuButton,
+body.edx-wireframe-topbar .topbar .headerAvatar {
+  padding: 0 !important;
+  border-radius: 4px !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Smaller tap targets only without utility chrome (standalone / embedded) */
+body:not(.edx-with-utility-chrome).edx-wireframe-topbar .topbar .menuButton,
+body:not(.edx-with-utility-chrome).edx-wireframe-topbar .topbar .headerAvatar {
+  width: 28px !important;
+  height: 28px !important;
+  min-width: 28px !important;
+  min-height: 28px !important;
+}
+
+body.edx-wireframe-topbar .topbar .menuButton:hover,
+body.edx-wireframe-topbar .topbar .headerAvatar:hover {
+  border-color: rgba(255, 255, 255, 0.32) !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+}
+
+body.edx-wireframe-topbar .topbar .walletControl {
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+body:not(.edx-with-utility-chrome).edx-wireframe-topbar .topbar .walletControlButton {
+  min-height: 0 !important;
+  padding: 2px 7px !important;
+  gap: 6px !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  border-radius: 4px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+body:not(.edx-with-utility-chrome).edx-wireframe-topbar .topbar .walletControlIcon {
+  width: 16px !important;
+  height: 16px !important;
+  min-width: 16px !important;
+  padding: 0 !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  border-radius: 3px !important;
+  background: transparent !important;
+}
+
+/* Stroke shell when utility chrome supplies row height/min sizes */
+body.edx-with-utility-chrome.edx-wireframe-topbar .topbar .walletControlButton {
+  gap: 6px !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  border-radius: 4px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+body.edx-with-utility-chrome.edx-wireframe-topbar .topbar .walletControlIcon {
+  padding: 0 !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  border-radius: 3px !important;
+  background: transparent !important;
+}
+
+body.edx-wireframe-topbar .topbar .walletControlMain {
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 7px !important;
+}
+
+body.edx-wireframe-topbar .topbar .walletSpectreRow {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 4px !important;
+  margin: 0 !important;
+  padding: 0 0 0 7px !important;
+  border-left: 1px solid rgba(255, 255, 255, 0.14) !important;
+}
+
+body.edx-wireframe-topbar .topbar .walletControlAddress,
+body.edx-wireframe-topbar .topbar .walletSpectreValue {
+  font-size: 0.68rem !important;
+}
+
+body.edx-wireframe-topbar .topbar .walletSpectreBadge {
+  font-size: 0.55rem !important;
+  font-weight: 750 !important;
+  letter-spacing: 0.03em !important;
+  padding: 0 4px !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  border-radius: 2px !important;
+  background: transparent !important;
+}
+
+body:not(.edx-with-utility-chrome).edx-wireframe-topbar .topbar .brandDivider {
+  height: 12px !important;
+}
+

@@ -1,0 +1,29 @@
+node_modules/
+
+# Local environment files
+.env
+.env.*
+!.env.example
+
+# Logs and runtime files
+*.log
+*.pid
+*.seed
+*.pid.lock
+
+# Build and cache output
+.next/
+dist/
+build/
+coverage/
+.turbo/
+.cache/
+
+# Local chain and simulator state
+test-ledger/
+
+# OS/editor noise
+.DS_Store
+.idea/
+.vscode/
+.cursor/

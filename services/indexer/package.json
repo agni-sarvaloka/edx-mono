@@ -1,0 +1,13 @@
+{
+  "name": "@edx/indexer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node src/index.js",
+    "build": "echo \"no build step yet\""
+  },
+  "dependencies": {
+    "pg": "^8.12.0"
+  }
+}
