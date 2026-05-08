@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, ReactNode, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
-import { usePathname, useSearchParams } from "next/navigation";
+import { usePathname } from "next/navigation";
 
 type ToastKind = "info" | "success" | "error";
 type Toast = { id: number; kind: ToastKind; message: string };
@@ -27,8 +27,7 @@ export function useFeedback() {
 
 export function FeedbackProvider({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  const searchParams = useSearchParams();
-  const routeKey = `${pathname}?${searchParams?.toString() || ""}`;
+  const routeKey = pathname;
   const [pendingRequests, setPendingRequests] = useState(0);
   const [routeBusy, setRouteBusy] = useState(false);
   const [toasts, setToasts] = useState<Toast[]>([]);

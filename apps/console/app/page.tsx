@@ -17,20 +17,26 @@ import { clearWalletSession, persistWalletSession, restoreWalletSession } from "
 import { BrandGeoCluster } from "../../shared/BrandGeoCluster";
 import { SidebarCreateAction } from "../../shared/SidebarCreateAction";
 import { useWorkspaceShellHeight } from "../../shared/useWorkspaceShellHeight";
+import { localAppUrl } from "../../shared/localAppUrl";
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
+const API_BASE = localAppUrl(process.env.NEXT_PUBLIC_API_URL, 4000);
+const NEWS_URL = localAppUrl(process.env.NEXT_PUBLIC_NEWS_URL, 3003);
+const MARKET_URL = localAppUrl(process.env.NEXT_PUBLIC_MARKET_URL, 3006);
+const OFFICE_URL = localAppUrl(process.env.NEXT_PUBLIC_OFFICE_URL, 3007);
+const ASSEMBLY_URL = localAppUrl(process.env.NEXT_PUBLIC_ASSEMBLY_URL, 3002);
+const FINANCE_URL = localAppUrl(process.env.NEXT_PUBLIC_FINANCE_URL, 3004);
 type ConsoleModule = "API Keys" | "SDK" | "Config" | "Resolution Buckets";
 type FarmKey = { keyId: string; keyName: string; scopes: string[]; status: string; createdAt: string };
 const NAV_ITEMS = [
-  { key: "news", label: "EDX News", href: "http://localhost:3003", glyph: "N" },
-  { key: "market", label: "EDX Markets", href: "http://localhost:3006", glyph: "M" },
-  { key: "office", label: "EDX Office", href: "http://localhost:3007", glyph: "◇" },
-  { key: "forum", label: "EDX Assembly", href: "http://localhost:3002", glyph: "A" },
-  { key: "reserve", label: "EDX Finance", href: "http://localhost:3004", glyph: "R" },
+  { key: "news", label: "EDX News", href: NEWS_URL, glyph: "N" },
+  { key: "market", label: "EDX Markets", href: MARKET_URL, glyph: "M" },
+  { key: "office", label: "EDX Office", href: OFFICE_URL, glyph: "◇" },
+  { key: "forum", label: "EDX Assembly", href: ASSEMBLY_URL, glyph: "A" },
+  { key: "reserve", label: "EDX Finance", href: FINANCE_URL, glyph: "R" },
 ];
 
 export default function ConsolePage() {
-  const marketsAppHref = NAV_ITEMS.find((i) => i.key === "market")?.href ?? "http://localhost:3006";
+  const marketsAppHref = NAV_ITEMS.find((i) => i.key === "market")?.href ?? localAppUrl(process.env.NEXT_PUBLIC_MARKET_URL, 3006);
   const [menuOpen, setMenuOpen] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(true);
   const [isMid, setIsMid] = useState(false);
@@ -220,13 +226,23 @@ export default function ConsolePage() {
             <button type="button" className="menuButton" onClick={() => setMenuOpen((v) => !v)} aria-label="Open app launcher"><FiGrid size={18} aria-hidden="true" /></button>
             {menuOpen ? <AppLauncherMenu items={NAV_ITEMS} activeKey="" onItemClick={() => setMenuOpen(false)} /> : null}
           </div>
-          <HeaderSearchBar placeholder="Search" />
+          {!isMobile ? <HeaderSearchBar placeholder="Search" /> : null}
           <HeaderNotifications />
-          <HowItWorksTrigger />
-          <WalletControl walletAddress={walletAddress} walletStatus={walletStatus} walletChain={walletChain} setWalletChain={setWalletChain} connectWallet={connectWallet} disconnectWallet={disconnectWallet} />
+          {!isMobile ? <HowItWorksTrigger /> : null}
+          {!isMobile ? (
+            <WalletControl walletAddress={walletAddress} walletStatus={walletStatus} walletChain={walletChain} setWalletChain={setWalletChain} connectWallet={connectWallet} disconnectWallet={disconnectWallet} />
+          ) : null}
           <ProfileAvatarLink />
         </div>
       </header>
+      {isMobile ? (
+        <div className="mobileSearchBarStrip" aria-label="Search bar">
+          <div className="mobileSearchBarStripInner">
+            <HeaderSearchBar placeholder="Search" />
+            <HowItWorksTrigger />
+          </div>
+        </div>
+      ) : null}
 
       <section className="workspaceShell" style={shellStyle}>
         <aside ref={railSeam.asideRef} className={`workspaceSidebar${sidebarCollapsed && !isMobile ? " workspaceSidebarCollapsed" : ""}`}>
@@ -251,21 +267,27 @@ export default function ConsolePage() {
             <button type="button" className={activeModule === "API Keys" ? "tab tabActive" : "tab"} onClick={() => setActiveModule("API Keys")} title="API Keys" data-sidebar-tip="API Keys" style={{ padding: "6px 8px" }}>
               <span style={{ display: "flex", alignItems: "center", justifyContent: sidebarCollapsed ? "center" : "flex-start", gap: 8, width: "100%" }}>
                 <span aria-hidden="true" style={{ display: "inline-flex", color: "#5a5a5a" }}><FiKey size={18} /></span>
-                {!sidebarCollapsed ? <span className="sidebarNavLabel">API Keys</span> : null}
+                <span className="sidebarNavLabel">API Keys</span>
               </span>
             </button>
             <button type="button" className={activeModule === "SDK" ? "tab tabActive" : "tab"} onClick={() => setActiveModule("SDK")} title="SDK" data-sidebar-tip="SDK" style={{ padding: "6px 8px" }}>
               <span style={{ display: "flex", alignItems: "center", justifyContent: sidebarCollapsed ? "center" : "flex-start", gap: 8, width: "100%" }}>
                 <span aria-hidden="true" style={{ display: "inline-flex", color: "#5a5a5a" }}><FiCode size={18} /></span>
-                {!sidebarCollapsed ? <span className="sidebarNavLabel">SDK</span> : null}
+                <span className="sidebarNavLabel">SDK</span>
               </span>
             </button>
             <button type="button" className={activeModule === "Config" ? "tab tabActive" : "tab"} onClick={() => setActiveModule("Config")} title="Config" data-sidebar-tip="Config" style={{ padding: "6px 8px" }}>
               <span style={{ display: "flex", alignItems: "center", justifyContent: sidebarCollapsed ? "center" : "flex-start", gap: 8, width: "100%" }}>
                 <span aria-hidden="true" style={{ display: "inline-flex", color: "#5a5a5a" }}><FiSettings size={18} /></span>
-                {!sidebarCollapsed ? <span className="sidebarNavLabel">Config</span> : null}
+                <span className="sidebarNavLabel">Config</span>
               </span>
             </button>
+            {isMobile ? (
+              <div className="mobileBottomNavItem mobileBottomWalletItem">
+                <WalletControl walletAddress={walletAddress} walletStatus={walletStatus} walletChain={walletChain} setWalletChain={setWalletChain} connectWallet={connectWallet} disconnectWallet={disconnectWallet} compact />
+                <span className="sidebarNavLabel">Wallet</span>
+              </div>
+            ) : null}
           </div>
           {!sidebarCollapsed ? <p className="status sidebarTitle">Developer portal for all EDX apps, APIs, and SDKs.</p> : null}
         </aside>

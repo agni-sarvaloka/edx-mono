@@ -13,6 +13,11 @@
   position: relative;
 }
 
+.edxGeoBadgeFlag {
+  display: none;
+  line-height: 1;
+}
+
 /* Globe + selector read as one control: outer stroke, segmented interior */
 .edxGeoBadge:has(.edxGeoBadgeSelect) {
   gap: 0;
@@ -159,4 +164,72 @@ html body.edx-with-utility-chrome header.topbar .edxGeoBadge:not(:has(.edxGeoBad
 
 html body.edx-with-utility-chrome header.topbar .edxGeoBadgeMark svg {
   vertical-align: middle;
+}
+
+@media (max-width: 900px) {
+  /* Mobile: compact, clean dropdown-like country chip */
+  .edxGeoBadge {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-width: 34px;
+    min-height: 24px;
+    padding: 0 16px 0 8px;
+    border: 1px solid rgba(255, 255, 255, 0.26);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    box-sizing: border-box;
+    line-height: 1 !important;
+  }
+
+  .edxGeoBadge::after {
+    content: "";
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    width: 0;
+    height: 0;
+    transform: translateY(-45%);
+    border-left: 3px solid transparent;
+    border-right: 3px solid transparent;
+    border-top: 4px solid rgba(255, 255, 255, 0.85);
+    pointer-events: none;
+  }
+
+  .edxGeoBadgeFlag {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    min-height: 100%;
+    font-size: 13px;
+    line-height: 24px;
+    vertical-align: middle;
+    position: relative;
+    top: 0;
+    transform: none;
+  }
+
+  .edxGeoBadgeMark,
+  .edxGeoBadgeIso {
+    display: none !important;
+  }
+
+  /*
+   * Keep native select interaction for real dropdown behavior,
+   * but render the clean chip UI with flag + caret.
+   */
+  .edxGeoBadgeSelect {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    margin: 0 !important;
+    opacity: 0 !important;
+    cursor: pointer !important;
+    display: block !important;
+    z-index: 2;
+  }
 }

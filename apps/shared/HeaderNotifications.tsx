@@ -45,7 +45,7 @@ export function HeaderNotifications() {
           <div className="headerNotificationsHead">
             <h3>Notifications</h3>
             <button type="button" className="headerNotificationsClose" aria-label="Close notifications" onClick={() => setOpen(false)}>
-              <FiX size={14} aria-hidden="true" />
+              <FiX size={18} aria-hidden="true" />
             </button>
           </div>
           <div className="headerNotificationsList">

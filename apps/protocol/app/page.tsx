@@ -2,17 +2,26 @@ import Link from "next/link";
 import { FiArrowRight, FiCpu, FiLayers, FiShield } from "react-icons/fi";
 import { BrandGeoCluster } from "../../shared/BrandGeoCluster";
 
+const MARKET_URL = process.env.NEXT_PUBLIC_MARKET_URL || "http://localhost:3006";
+const NEWS_URL = process.env.NEXT_PUBLIC_NEWS_URL || "http://localhost:3003";
+const OFFICE_URL = process.env.NEXT_PUBLIC_OFFICE_URL || "http://localhost:3007";
+const FINANCE_URL = process.env.NEXT_PUBLIC_FINANCE_URL || "http://localhost:3004";
+const ASSEMBLY_URL = process.env.NEXT_PUBLIC_ASSEMBLY_URL || "http://localhost:3002";
+const CONSOLE_URL = process.env.NEXT_PUBLIC_CONSOLE_URL || "http://localhost:3001";
+const DOCS_URL = process.env.NEXT_PUBLIC_DOCS_URL || "http://localhost:3005";
+const PROTOCOL_URL = process.env.NEXT_PUBLIC_EDX_PROTOCOL_URL || "http://localhost:3010";
+
 const surfaces = [
-  { name: "Markets", href: "http://localhost:3006", hint: "Trading surface" },
-  { name: "News", href: "http://localhost:3003", hint: "Reporter signals" },
-  { name: "Office", href: "http://localhost:3007", hint: "Markets, newsdesk & studio" },
-  { name: "Finance", href: "http://localhost:3004", hint: "Treasury transparency" },
-  { name: "Assembly", href: "http://localhost:3002", hint: "Governance & resolutions" },
-  { name: "Public Newsdesk", href: "http://localhost:3007/newsdesk", hint: "Editorial desk & columns" },
-  { name: "Broadcast Studio", href: "http://localhost:3007/broadcast-studio", hint: "Visual syndication" },
-  { name: "Console", href: "http://localhost:3001", hint: "Developer SDKs, keys, and tooling" },
-  { name: "Docs", href: "http://localhost:3005", hint: "Technical & dev guides" },
-  { name: "Protocol", href: "http://localhost:3010", hint: "Protocol landing & rails" },
+  { name: "Markets", href: MARKET_URL, hint: "Trading surface" },
+  { name: "News", href: NEWS_URL, hint: "Reporter signals" },
+  { name: "Office", href: OFFICE_URL, hint: "Markets, newsdesk & studio" },
+  { name: "Finance", href: FINANCE_URL, hint: "Treasury transparency" },
+  { name: "Assembly", href: ASSEMBLY_URL, hint: "Governance & resolutions" },
+  { name: "Public Newsdesk", href: `${OFFICE_URL}/newsdesk`, hint: "Editorial desk & columns" },
+  { name: "Broadcast Studio", href: `${OFFICE_URL}/broadcast-studio`, hint: "Visual syndication" },
+  { name: "Console", href: CONSOLE_URL, hint: "Developer SDKs, keys, and tooling" },
+  { name: "Docs", href: DOCS_URL, hint: "Technical & dev guides" },
+  { name: "Protocol", href: PROTOCOL_URL, hint: "Protocol landing & rails" },
 ];
 
 export default function ProtocolLandingPage() {
@@ -27,10 +36,10 @@ export default function ProtocolLandingPage() {
           </Link>
         </BrandGeoCluster>
         <nav className="protocolNav" aria-label="Primary">
-          <a href="http://localhost:3005" className="protocolNavLink">
+          <a href={DOCS_URL} className="protocolNavLink">
             Docs
           </a>
-          <a href="http://localhost:3006" className="protocolNavLink protocolNavCta">
+          <a href={MARKET_URL} className="protocolNavLink protocolNavCta">
             Open Markets
             <FiArrowRight size={14} aria-hidden="true" />
           </a>
@@ -48,11 +57,11 @@ export default function ProtocolLandingPage() {
             start from EDX Protocol as the main entrypoint.
           </p>
           <div className="protocolHeroActions">
-            <a href="http://localhost:3006" className="protocolBtn protocolBtnPrimary">
+            <a href={MARKET_URL} className="protocolBtn protocolBtnPrimary">
               Open Markets
               <FiArrowRight size={16} aria-hidden="true" />
             </a>
-            <a href="http://localhost:3005" className="protocolBtn protocolBtnGhost">
+            <a href={DOCS_URL} className="protocolBtn protocolBtnGhost">
               Browse docs
             </a>
           </div>
@@ -86,7 +95,7 @@ export default function ProtocolLandingPage() {
                 Use Docs for contract and API references.
               </p>
             </div>
-            <a href="http://localhost:3002" className="protocolBtn protocolBtnGhost protocolBtnSm">
+            <a href={ASSEMBLY_URL} className="protocolBtn protocolBtnGhost protocolBtnSm">
               Open Assembly
             </a>
           </div>
@@ -96,7 +105,7 @@ export default function ProtocolLandingPage() {
       <footer className="protocolFooter">
         <span>EDX Protocol</span>
         <span className="protocolFooterDot" aria-hidden="true" />
-        <span>localhost:3010</span>
+        <span>{new URL(PROTOCOL_URL).host}</span>
       </footer>
     </div>
   );

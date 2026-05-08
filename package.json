@@ -9,6 +9,7 @@
   ],
   "scripts": {
     "dev": "echo \"Run app/service-specific dev scripts\"",
+    "dev:apps": "npx concurrently -c auto -n \"console,forum,news,reserve,docs,market,factory,protocol,api\" \"npm run dev -w @edx/app-console\" \"npm run dev -w @edx/app-forum\" \"npm run dev -w @edx/app-news\" \"npm run dev -w @edx/app-reserve\" \"npm run dev -w @edx/app-docs\" \"npm run dev -w @edx/app-market\" \"npm run dev -w @edx/app-factory\" \"npm run dev -w @edx/app-protocol\" \"npm run dev -w @edx/api\"",
     "build": "npm run -ws build --if-present",
     "test": "npm run -ws test --if-present",
     "lint": "npm run -ws lint --if-present",

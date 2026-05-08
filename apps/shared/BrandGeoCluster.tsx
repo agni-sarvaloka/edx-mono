@@ -145,6 +145,9 @@ function GeoCountryBadge() {
 
   return (
     <div className="edxGeoBadge" title={effectiveCode ?? "IP-based estimate"} aria-label={label}>
+      <span className="edxGeoBadgeFlag" aria-hidden>
+        {iso2ToFlagEmoji(effectiveCode)}
+      </span>
       <span className="edxGeoBadgeMark">
         <GeoGlobeMark />
       </span>

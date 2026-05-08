@@ -196,6 +196,16 @@ html body.edx-with-utility-chrome header.topbar .walletControlIcon {
   flex-shrink: 0 !important;
 }
 
+/* Global wireframe popup palette (desktop + mobile) */
+html body.edx-with-utility-chrome .edxHeaderSearchDropdown,
+html body.edx-with-utility-chrome .headerNotificationsPanel,
+html body.edx-with-utility-chrome .howItWorksPanel {
+  background: rgba(58, 58, 58, 0.98) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.36) !important;
+  color: #f2f2f2 !important;
+}
+
 html body.edx-with-utility-chrome section.workspaceShell > .workspaceSidebar,
 html body.edx-with-utility-chrome section.workspaceShell > .workspaceRail {
   position: sticky !important;
@@ -292,6 +302,12 @@ html body.edx-with-utility-chrome section.workspaceShell > .workspaceRail {
   }
 }
 
+@media (max-width: 900px) {
+  html body.edx-with-utility-chrome {
+    --edx-mobile-bottombar-h: 70px;
+  }
+}
+
 /*
  * Factory (and similar) uses body.edx-wireframe-topbar: per-app globals load after this file and
  * use shorter selectors (`body.edx-wireframe … !important`), which can win over the block above for
@@ -361,4 +377,801 @@ html body.edx-with-utility-chrome.edx-wireframe-topbar header.topbar .walletCont
     overflow: visible !important;
   }
 
+}
+
+/* Tablet: keep desktop visual language, reduce crowding only */
+@media (max-width: 1200px) and (min-width: 901px) {
+  html body.edx-with-utility-chrome header.topbar .walletControlAddress {
+    max-width: min(120px, 20vw) !important;
+  }
+
+  html body.edx-with-utility-chrome header.topbar .topbarCenterNav {
+    gap: 8px !important;
+  }
+
+  html body.edx-with-utility-chrome main.page > section.workspaceShell {
+    gap: clamp(8px, 1vw, 12px) !important;
+  }
+}
+
+/* Mobile + small tablets: force robust single-column shell behavior */
+@media (max-width: 900px) {
+  html body.edx-with-utility-chrome main.page {
+    min-height: auto !important;
+    overflow: visible !important;
+  }
+
+  html body.edx-with-utility-chrome main.page > section.workspaceShell {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    gap: 8px !important;
+  }
+
+  html body.edx-with-utility-chrome main.page > section.workspaceShell > .workspaceCenter,
+  html body.edx-with-utility-chrome main.page > section.workspaceShell > .workspaceSidebar,
+  html body.edx-with-utility-chrome main.page > section.workspaceShell > .workspaceRail {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  html body.edx-with-utility-chrome header.topbar.topbarWithCenter {
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    grid-template-areas:
+      "leading right"
+      "center center" !important;
+    row-gap: 8px !important;
+  }
+
+  html body.edx-with-utility-chrome header.topbar .topbarCenterNav {
+    justify-self: start !important;
+    width: 100% !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    flex-wrap: nowrap !important;
+    padding-bottom: 2px !important;
+  }
+
+  html body.edx-with-utility-chrome header.topbar .walletControlAddress {
+    max-width: min(150px, 52vw) !important;
+  }
+
+  html body.edx-with-utility-chrome .menuDropdown.menuLauncherShell {
+    right: 0 !important;
+    left: auto !important;
+    max-width: min(320px, calc(100vw - 16px)) !important;
+  }
+
+  html body.edx-with-utility-chrome .tableWrap {
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* Narrow phones: avoid clipped controls in sticky header bands */
+@media (max-width: 640px) {
+  html body.edx-with-utility-chrome header.topbar {
+    padding-left: max(env(safe-area-inset-left, 0px), 10px) !important;
+    padding-right: max(env(safe-area-inset-right, 0px), 10px) !important;
+  }
+
+  html body.edx-with-utility-chrome header.topbar .topbarRight {
+    gap: 8px !important;
+  }
+}
+
+/* Mobile bottom navigation: convert left sidebar into bottom bar */
+@media (max-width: 900px) {
+  html body.edx-with-utility-chrome {
+    --edx-mobile-bottombar-h: 68px;
+  }
+
+  /* Keep center content clear of fixed bottom bar */
+  html body.edx-with-utility-chrome main.page {
+    padding-bottom: calc(var(--edx-mobile-bottombar-h) + 14px) !important;
+  }
+
+  /* Turn sidebar into fixed bottom nav */
+  html body.edx-with-utility-chrome main.page > section.workspaceShell > .workspaceSidebar {
+    position: fixed !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    top: auto !important;
+    z-index: 120 !important;
+    width: 100% !important;
+    height: var(--edx-mobile-bottombar-h) !important;
+    min-height: var(--edx-mobile-bottombar-h) !important;
+    max-height: var(--edx-mobile-bottombar-h) !important;
+    margin: 0 !important;
+    padding: 6px max(env(safe-area-inset-right, 0px), 8px) calc(6px + env(safe-area-inset-bottom, 0px))
+      max(env(safe-area-inset-left, 0px), 8px) !important;
+    overflow: visible !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.16) !important;
+    box-sizing: border-box !important;
+  }
+
+  html body.edx-with-utility-chrome main.page > section.workspaceShell > .workspaceSidebar .sidebarRailToggle {
+    display: none !important;
+  }
+
+  html body.edx-with-utility-chrome main.page > section.workspaceShell > .workspaceSidebar .sidebarStack {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 6px !important;
+    margin: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow: visible !important;
+  }
+
+  html body.edx-with-utility-chrome main.page > section.workspaceShell > .workspaceSidebar .tab,
+  html body.edx-with-utility-chrome main.page > section.workspaceShell > .workspaceSidebar .tabActive {
+    flex: 1 1 0 !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    height: 46px !important;
+    min-height: 46px !important;
+    margin: 0 !important;
+    padding: 4px !important;
+    border-radius: 10px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+  }
+
+  html body.edx-with-utility-chrome main.page > section.workspaceShell > .workspaceSidebar .tab > span {
+    display: inline-flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 0 !important;
+    min-height: 0 !important;
+    width: 100% !important;
+  }
+
+  html body.edx-with-utility-chrome main.page > section.workspaceShell > .workspaceSidebar .sidebarNavLabel {
+    display: none !important;
+  }
+
+  /* Bottom bar create action must also stay icon-only inside the bar */
+  html body.edx-with-utility-chrome main.page > section.workspaceShell > .workspaceSidebar .edxSidebarCreateShell {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+  }
+
+  html body.edx-with-utility-chrome main.page > section.workspaceShell > .workspaceSidebar .edxSidebarCreateMainLink,
+  html body.edx-with-utility-chrome main.page > section.workspaceShell > .workspaceSidebar .edxSidebarCreateBody,
+  html body.edx-with-utility-chrome main.page > section.workspaceShell > .workspaceSidebar .edxSidebarCreateLabel,
+  html body.edx-with-utility-chrome main.page > section.workspaceShell > .workspaceSidebar .edxSidebarCreateCaret,
+  html body.edx-with-utility-chrome main.page > section.workspaceShell > .workspaceSidebar .edxSidebarCreateMenu {
+    display: none !important;
+  }
+
+  html body.edx-with-utility-chrome main.page > section.workspaceShell > .workspaceSidebar .edxSidebarCreate,
+  html body.edx-with-utility-chrome main.page > section.workspaceShell > .workspaceSidebar .edxSidebarCreate--split,
+  html body.edx-with-utility-chrome main.page > section.workspaceShell > .workspaceSidebar .edxSidebarCreate--iconOnly {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: 46px !important;
+    min-height: 46px !important;
+    padding: 0 !important;
+    border-radius: 10px !important;
+  }
+
+  html body.edx-with-utility-chrome main.page > section.workspaceShell > .workspaceSidebar .edxSidebarCreateLead {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    height: 46px !important;
+    border: 0 !important;
+    background: transparent !important;
+    border-radius: 10px !important;
+  }
+
+  html body.edx-with-utility-chrome main.page > section.workspaceShell > .workspaceSidebar p.status,
+  html body.edx-with-utility-chrome main.page > section.workspaceShell > .workspaceSidebar .sidebarTitle {
+    display: none !important;
+  }
+
+  /* Main header compact mode: prevent overlap/collision */
+  html body.edx-with-utility-chrome header.topbar .howItWorksLabel,
+  html body.edx-with-utility-chrome header.topbar .walletControlAddress,
+  html body.edx-with-utility-chrome header.topbar .walletSpectreRow,
+  html body.edx-with-utility-chrome header.topbar .walletControlShift {
+    display: none !important;
+  }
+
+  html body.edx-with-utility-chrome header.topbar .howItWorksWrap {
+    display: inline-flex !important;
+  }
+
+  html body.edx-with-utility-chrome header.topbar .walletControl,
+  html body.edx-with-utility-chrome header.topbar .walletControlButton {
+    width: 34px !important;
+    min-width: 34px !important;
+    max-width: 34px !important;
+    height: 34px !important;
+    min-height: 34px !important;
+    padding: 0 !important;
+    justify-content: center !important;
+  }
+
+  html body.edx-with-utility-chrome header.topbar .walletControlMain {
+    display: none !important;
+  }
+
+  html body.edx-with-utility-chrome header.topbar .walletControlIcon {
+    width: 16px !important;
+    height: 16px !important;
+    min-width: 16px !important;
+  }
+
+  html body.edx-with-utility-chrome header.topbar .brand {
+    gap: 6px !important;
+  }
+
+  html body.edx-with-utility-chrome header.topbar .brandCore {
+    font-size: 0.64rem !important;
+    letter-spacing: 0.1em !important;
+    display: inline !important;
+  }
+
+  html body.edx-with-utility-chrome header.topbar .brandDivider {
+    display: inline-block !important;
+    height: 12px !important;
+  }
+
+  html body.edx-with-utility-chrome header.topbar .brandApp {
+    font-size: 0.72rem !important;
+    letter-spacing: 0.04em !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    max-width: 28vw !important;
+  }
+
+  /* Force clean two-row header on mobile: controls row + full-width search row */
+  html body.edx-with-utility-chrome header.topbar.topbarWithCenter {
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    grid-template-areas:
+      "leading right"
+      "center center" !important;
+    row-gap: 8px !important;
+  }
+
+  html body.edx-with-utility-chrome header.topbar .topbarRight {
+    grid-area: right !important;
+    display: grid !important;
+    grid-template-columns: repeat(5, auto) !important;
+    align-items: center !important;
+    justify-content: end !important;
+    column-gap: 8px !important;
+    row-gap: 6px !important;
+  }
+
+  html body.edx-with-utility-chrome header.topbar .topbarRight .edxHeaderSearchRoot {
+    grid-column: 1 / -1 !important;
+    order: 2 !important;
+    width: 100% !important;
+  }
+
+  html body.edx-with-utility-chrome header.topbar .topbarRight .edxHeaderSearchBox {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  html body.edx-with-utility-chrome header.topbar .topbarRight .menuWrap {
+    order: 1 !important;
+  }
+
+  html body.edx-with-utility-chrome header.topbar .topbarRight .headerNotificationsRoot {
+    order: 3 !important;
+  }
+
+  html body.edx-with-utility-chrome header.topbar .topbarRight .walletControlWrap {
+    order: 4 !important;
+  }
+
+  html body.edx-with-utility-chrome header.topbar .topbarRight .headerAvatar {
+    order: 5 !important;
+  }
+}
+
+/* FINAL mobile header lock: compact single-row, no wrapping */
+@media (max-width: 900px) {
+  html body.edx-with-utility-chrome main.page {
+    --edx-mobile-category-h: 0px;
+  }
+
+  html body.edx-with-utility-chrome main.page:has(.newsCategorySlick),
+  html body.edx-with-utility-chrome main.page:has(.marketCategorySlick) {
+    --edx-mobile-category-h: 42px;
+  }
+
+  html,
+  html body.edx-with-utility-chrome {
+    overflow-x: hidden !important;
+    max-width: 100vw !important;
+  }
+
+  /* Mobile: header center nav moves to bottom bar */
+  html body.edx-with-utility-chrome header.topbar .topbarCenterNav,
+  html body.edx-with-utility-chrome header.topbar .docsHeaderNavRoot {
+    display: none !important;
+  }
+
+  html body.edx-with-utility-chrome main.page,
+  html body.edx-with-utility-chrome main.page > section.workspaceShell,
+  html body.edx-with-utility-chrome main.page > section.workspaceShell > .workspaceCenter {
+    width: 100% !important;
+    max-width: 100vw !important;
+    min-width: 0 !important;
+    overflow-x: hidden !important;
+  }
+
+  html body.edx-with-utility-chrome main.page > section.workspaceShell > .workspaceCenter > * {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+
+  html body.edx-with-utility-chrome main.page .panel,
+  html body.edx-with-utility-chrome main.page .panelSubtle,
+  html body.edx-with-utility-chrome main.page .grid,
+  html body.edx-with-utility-chrome main.page .actions {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+
+  html body.edx-with-utility-chrome main.page img,
+  html body.edx-with-utility-chrome main.page svg,
+  html body.edx-with-utility-chrome main.page canvas,
+  html body.edx-with-utility-chrome main.page video,
+  html body.edx-with-utility-chrome main.page table {
+    max-width: 100% !important;
+  }
+
+  html body.edx-with-utility-chrome main.page pre {
+    max-width: 100% !important;
+    overflow-x: auto !important;
+  }
+
+  html body.edx-with-utility-chrome header.topbar.topbarWithCenter {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    grid-template-areas:
+      "leading right" !important;
+    align-items: center !important;
+    column-gap: 8px !important;
+    row-gap: 0 !important;
+    min-height: 54px !important;
+    height: auto !important;
+    padding-top: 6px !important;
+    padding-bottom: 6px !important;
+  }
+
+  html body.edx-with-utility-chrome header.topbar .topbarCenterNav {
+    display: none !important;
+  }
+
+  html body.edx-with-utility-chrome header.topbar .topbarLeading {
+    min-width: 0 !important;
+    overflow: hidden !important;
+  }
+
+  html body.edx-with-utility-chrome header.topbar .topbarRight {
+    display: grid !important;
+    grid-template-columns: repeat(5, auto) !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    column-gap: 8px !important;
+    row-gap: 6px !important;
+    width: auto !important;
+    max-width: 100% !important;
+    overflow: visible !important;
+  }
+
+  /* Mobile search as in-flow full-width bar under controls (not fixed). */
+  html body.edx-with-utility-chrome header.topbar .topbarRight .edxHeaderSearchRoot {
+    position: static !important;
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    order: 6 !important;
+    z-index: 1 !important;
+  }
+
+  html body.edx-with-utility-chrome header.topbar .topbarRight .edxHeaderSearchBox {
+    width: 100% !important;
+    min-width: 0 !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    border-radius: 8px !important;
+    padding: 0 10px !important;
+    justify-content: flex-start !important;
+    gap: 8px !important;
+    background: rgba(60, 60, 60, 0.98) !important;
+    border: 1px solid rgba(255, 255, 255, 0.22) !important;
+    color: #f2f2f2 !important;
+  }
+
+  html body.edx-with-utility-chrome header.topbar .topbarRight .edxHeaderSearchInput {
+    display: block !important;
+  }
+
+  html body.edx-with-utility-chrome header.topbar .topbarRight .edxHeaderSearchClear {
+    display: inline-flex !important;
+  }
+
+  html body.edx-with-utility-chrome .mobileSearchBarStrip {
+    display: block !important;
+    width: calc(100% + (var(--page-pad-x, 12px) * 2)) !important;
+    margin-left: calc(-1 * var(--page-pad-x, 12px)) !important;
+    margin-right: calc(-1 * var(--page-pad-x, 12px)) !important;
+    padding: 6px 10px !important;
+    background: rgba(68, 68, 68, 0.96) !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+    box-sizing: border-box !important;
+  }
+
+  html body.edx-with-utility-chrome .mobileSearchBarStrip .edxHeaderSearchRoot {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    z-index: 1 !important;
+  }
+
+  html body.edx-with-utility-chrome .mobileSearchBarStripInner {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  html body.edx-with-utility-chrome .mobileSearchBarStripInner .edxHeaderSearchRoot {
+    grid-column: 1 !important;
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+
+  html body.edx-with-utility-chrome .mobileSearchBarStripInner .edxHeaderSearchRootOpen {
+    grid-column: 1 / -1 !important;
+  }
+
+  html body.edx-with-utility-chrome .mobileSearchBarStrip .edxHeaderSearchBox {
+    width: 100% !important;
+    min-width: 0 !important;
+    border-radius: 8px !important;
+    margin: 0 !important;
+    background: rgba(55, 55, 55, 0.98) !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    box-shadow: none !important;
+  }
+
+  /* When launcher/menu backdrop is open, hide the mobile search strip layer. */
+  html body.edx-with-utility-chrome main.page > .menuBackdrop ~ .mobileSearchBarStrip {
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+
+  html body.edx-with-utility-chrome .mobileSearchBarStripInner .howItWorksWrap {
+    grid-column: 2 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-self: end !important;
+  }
+
+  html body.edx-with-utility-chrome .mobileSearchBarStripInner .edxHeaderSearchRootOpen + .howItWorksWrap {
+    display: none !important;
+  }
+
+  html body.edx-with-utility-chrome .mobileSearchBarStripInner .howItWorksTrigger {
+    height: 40px !important;
+    min-height: 40px !important;
+    padding: 0 10px !important;
+    border-radius: 8px !important;
+    background: rgba(55, 55, 55, 0.98) !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    color: #ffffff !important;
+    gap: 6px !important;
+  }
+
+  html body.edx-with-utility-chrome .mobileSearchBarStripInner .howItWorksLabel {
+    display: inline-block !important;
+    color: #ffffff !important;
+    opacity: 1 !important;
+    font-size: 0.56rem !important;
+    letter-spacing: 0.08em !important;
+    white-space: nowrap !important;
+  }
+
+  /* Ensure all modal/dropdown backdrops cover the search strip too. */
+  html body.edx-with-utility-chrome .menuBackdrop,
+  html body.edx-with-utility-chrome .headerNotificationsBackdrop,
+  html body.edx-with-utility-chrome .howItWorksBackdrop,
+  html body.edx-with-utility-chrome .edxWalletBackdropPortal {
+    z-index: 12050 !important;
+  }
+
+  html body.edx-with-utility-chrome main.page .menuBackdrop {
+    z-index: 12050 !important;
+  }
+
+  html body.edx-with-utility-chrome main.page:has(.menuBackdrop) > header.topbar {
+    position: relative !important;
+    z-index: 12090 !important;
+  }
+
+  html body.edx-with-utility-chrome main.page:has(.menuBackdrop) > header.topbar .topbarRight,
+  html body.edx-with-utility-chrome main.page:has(.menuBackdrop) > header.topbar .menuWrap {
+    position: relative !important;
+    z-index: 12100 !important;
+  }
+
+  html body.edx-with-utility-chrome .menuDropdown,
+  html body.edx-with-utility-chrome .headerNotificationsPanel,
+  html body.edx-with-utility-chrome .howItWorksPanel,
+  html body.edx-with-utility-chrome .walletPopup,
+  html body.edx-with-utility-chrome .edxHeaderSearchDropdown {
+    z-index: 12060 !important;
+  }
+
+  /* Launcher must always stay above backdrop on mobile. */
+  html body.edx-with-utility-chrome .menuDropdown.menuLauncherShell {
+    z-index: 12100 !important;
+    min-width: 0 !important;
+    pointer-events: auto !important;
+  }
+
+  html body.edx-with-utility-chrome main.page,
+  html body.edx-with-utility-chrome main.page > section.workspaceShell {
+    padding-top: 0 !important;
+  }
+
+  html body.edx-with-utility-chrome header.topbar .topbarRight > * {
+    flex: 0 0 auto !important;
+  }
+
+  html body.edx-with-utility-chrome header.topbar .menuButton,
+  html body.edx-with-utility-chrome header.topbar .headerNotificationsTrigger,
+  html body.edx-with-utility-chrome header.topbar .walletControl,
+  html body.edx-with-utility-chrome header.topbar .walletControlButton,
+  html body.edx-with-utility-chrome header.topbar .headerAvatar {
+    width: 34px !important;
+    min-width: 34px !important;
+    max-width: 34px !important;
+    height: 34px !important;
+    min-height: 34px !important;
+  }
+
+  /* Allow popup layers to render outside compact header boxes */
+  html body.edx-with-utility-chrome header.topbar,
+  html body.edx-with-utility-chrome header.topbar .topbarRight,
+  html body.edx-with-utility-chrome header.topbar .menuWrap,
+  html body.edx-with-utility-chrome header.topbar .walletControlWrap,
+  html body.edx-with-utility-chrome header.topbar .headerNotificationsRoot,
+  html body.edx-with-utility-chrome header.topbar .edxHeaderSearchRoot {
+    overflow: visible !important;
+  }
+
+  /* Keep all common popup surfaces inside viewport on mobile */
+  html body.edx-with-utility-chrome .menuDropdown,
+  html body.edx-with-utility-chrome .headerNotificationsPanel,
+  html body.edx-with-utility-chrome .howItWorksPanel,
+  html body.edx-with-utility-chrome .walletPopup,
+  html body.edx-with-utility-chrome .edxHeaderSearchDropdown {
+    position: fixed !important;
+    top: calc(var(--edx-chrome-stack-h, 96px) + 8px) !important;
+    right: max(env(safe-area-inset-right, 0px), 8px) !important;
+    left: auto !important;
+    bottom: auto !important;
+    width: min(360px, calc(100vw - 16px)) !important;
+    max-width: calc(100vw - 16px) !important;
+    z-index: 12060 !important;
+  }
+
+  /* Global mobile bottom-bar pattern: keep a distinct center action hub */
+  html body.edx-with-utility-chrome main.page > section.workspaceShell > .workspaceSidebar .sidebarStack {
+    justify-content: space-evenly !important;
+    gap: 8px !important;
+    position: relative !important;
+    padding: 0 14px !important;
+    align-items: center !important;
+  }
+
+  html body.edx-with-utility-chrome main.page > section.workspaceShell > .workspaceSidebar .edxSidebarCreateShell {
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    transform: translateY(-24%) !important;
+    z-index: 3 !important;
+    width: 58px !important;
+    display: inline-flex !important;
+    justify-content: center !important;
+    order: 3 !important;
+    margin: 0 auto !important;
+  }
+
+  html body.edx-with-utility-chrome main.page > section.workspaceShell > .workspaceSidebar .tab,
+  html body.edx-with-utility-chrome main.page > section.workspaceShell > .workspaceSidebar .tabActive {
+    z-index: 1 !important;
+  }
+
+  /* Uniform mobile bottom-bar items (except circular center action hub). */
+  html body.edx-with-utility-chrome main.page > section.workspaceShell > .workspaceSidebar .mobileBottomNavItem {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    max-width: 72px !important;
+    height: 46px !important;
+    min-height: 46px !important;
+    border-radius: 10px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 4px !important;
+    margin: 0 !important;
+  }
+
+  html body.edx-with-utility-chrome main.page > section.workspaceShell > .workspaceSidebar .tab.mobileBottomNavItem {
+    background: transparent !important;
+    border: 1px solid transparent !important;
+  }
+
+  html body.edx-with-utility-chrome main.page > section.workspaceShell > .workspaceSidebar .tabActive.mobileBottomNavItem {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  }
+
+  html body.edx-with-utility-chrome main.page > section.workspaceShell > .workspaceSidebar .mobileBottomWalletItem {
+    display: inline-flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 3px !important;
+    overflow: visible !important;
+  }
+
+  html body.edx-with-utility-chrome main.page > section.workspaceShell > .workspaceSidebar .mobileBottomWalletItem .walletControlWrap {
+    position: static !important;
+    overflow: visible !important;
+    line-height: 1 !important;
+  }
+
+  html body.edx-with-utility-chrome main.page > section.workspaceShell > .workspaceSidebar .mobileBottomWalletItem .sidebarNavLabel {
+    display: inline-block !important;
+    width: 100% !important;
+    text-align: center !important;
+    font-size: 0.56rem !important;
+    line-height: 1 !important;
+    letter-spacing: 0.02em !important;
+    opacity: 1 !important;
+    color: #ffffff !important;
+    white-space: nowrap !important;
+    margin-top: 2px !important;
+    visibility: visible !important;
+    overflow: visible !important;
+  }
+
+  html body.edx-with-utility-chrome main.page > section.workspaceShell > .workspaceSidebar .mobileBottomWalletItem .walletControlButton {
+    width: 22px !important;
+    min-width: 22px !important;
+    max-width: 22px !important;
+    height: 22px !important;
+    min-height: 22px !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: 1px solid transparent !important;
+  }
+
+  html body.edx-with-utility-chrome main.page > section.workspaceShell > .workspaceSidebar .mobileBottomWalletItem .walletControlIcon {
+    width: 18px !important;
+    height: 18px !important;
+    border: none !important;
+    background: transparent !important;
+    border-radius: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  html body.edx-with-utility-chrome main.page > section.workspaceShell > .workspaceSidebar .edxSidebarCreate,
+  html body.edx-with-utility-chrome main.page > section.workspaceShell > .workspaceSidebar .edxSidebarCreate--split,
+  html body.edx-with-utility-chrome main.page > section.workspaceShell > .workspaceSidebar .edxSidebarCreate--iconOnly {
+    width: 52px !important;
+    height: 52px !important;
+    min-width: 52px !important;
+    min-height: 52px !important;
+    border-radius: 999px !important;
+    border: 1px solid rgba(255, 255, 255, 0.26) !important;
+    background: linear-gradient(180deg, #5a5a5a 0%, #3f3f3f 100%) !important;
+    color: #f3f3f3 !important;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3) !important;
+    transform: none !important;
+  }
+
+  html body.edx-with-utility-chrome main.page > section.workspaceShell > .workspaceSidebar .tab > span {
+    flex-direction: column !important;
+    gap: 3px !important;
+  }
+
+  html body.edx-with-utility-chrome main.page > section.workspaceShell > .workspaceSidebar .sidebarNavLabel {
+    display: inline-block !important;
+    font-size: 0.56rem !important;
+    line-height: 1 !important;
+    letter-spacing: 0.02em !important;
+    opacity: 0.94 !important;
+  }
+
+  /* Mobile-first center content responsiveness */
+  html body.edx-with-utility-chrome main.page > section.workspaceShell > .workspaceCenter .grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  html body.edx-with-utility-chrome main.page > section.workspaceShell > .workspaceCenter .panel,
+  html body.edx-with-utility-chrome main.page > section.workspaceShell > .workspaceCenter .panelSubtle,
+  html body.edx-with-utility-chrome main.page > section.workspaceShell > .workspaceCenter .tableWrap,
+  html body.edx-with-utility-chrome main.page > section.workspaceShell > .workspaceCenter .actions {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+}
+
+/* Desktop collapsed sidebar: keep labels under icons */
+@media (min-width: 901px) {
+  html body.edx-with-utility-chrome main.page > section.workspaceShell > .workspaceSidebar.workspaceSidebarCollapsed .tab,
+  html body.edx-with-utility-chrome main.page > section.workspaceShell > .workspaceSidebar.workspaceSidebarCollapsed .tabActive {
+    height: 56px !important;
+    min-height: 56px !important;
+  }
+
+  html body.edx-with-utility-chrome main.page > section.workspaceShell > .workspaceSidebar.workspaceSidebarCollapsed .tab > span,
+  html body.edx-with-utility-chrome main.page > section.workspaceShell > .workspaceSidebar.workspaceSidebarCollapsed .tabActive > span {
+    display: inline-flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 3px !important;
+  }
+
+  html body.edx-with-utility-chrome main.page > section.workspaceShell > .workspaceSidebar.workspaceSidebarCollapsed .tab .sidebarNavLabel,
+  html body.edx-with-utility-chrome main.page > section.workspaceShell > .workspaceSidebar.workspaceSidebarCollapsed .tabActive .sidebarNavLabel {
+    display: inline-block !important;
+    font-size: 0.54rem !important;
+    line-height: 1 !important;
+    letter-spacing: 0.02em !important;
+    text-align: center !important;
+    max-width: 100% !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+
+  html body.edx-with-utility-chrome .menuDropdown,
+  html body.edx-with-utility-chrome .headerNotificationsPanel,
+  html body.edx-with-utility-chrome .howItWorksPanel,
+  html body.edx-with-utility-chrome .edxHeaderSearchDropdown {
+    background: rgba(58, 58, 58, 0.98) !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.36) !important;
+  }
 }

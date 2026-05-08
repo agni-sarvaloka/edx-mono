@@ -8,6 +8,18 @@
   z-index: 74;
 }
 
+.edxHeaderSearchBackdrop {
+  position: fixed;
+  inset: 0;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  background: rgba(20, 20, 20, 0.38);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  z-index: 12055;
+}
+
 .edxHeaderSearchBox {
   flex: 1;
   display: flex;
@@ -89,9 +101,10 @@ body.edx-with-utility-chrome header.topbar .edxHeaderSearchBox {
   width: min(520px, calc(100vw - 24px));
   padding: 12px;
   border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(14, 18, 24, 0.98);
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.44);
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  background: rgba(64, 64, 64, 0.98) !important;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.36) !important;
+  color: #f2f2f2 !important;
 }
 
 .edxHeaderSearchSection + .edxHeaderSearchSection {
@@ -129,9 +142,9 @@ body.edx-with-utility-chrome header.topbar .edxHeaderSearchBox {
 }
 
 .edxHeaderFilterChipActive {
-  background: rgba(92, 160, 255, 0.16);
-  border-color: rgba(92, 160, 255, 0.58);
-  color: rgba(218, 235, 255, 0.98);
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.34);
+  color: rgba(245, 245, 245, 0.98);
 }
 
 .edxHeaderTopicGrid {
@@ -155,8 +168,8 @@ body.edx-with-utility-chrome header.topbar .edxHeaderSearchBox {
 }
 
 .edxHeaderTopicChip:hover {
-  border-color: rgba(120, 180, 255, 0.46);
-  background: rgba(120, 180, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.07);
 }
 
 .edxHeaderTopicIcon {
@@ -168,7 +181,7 @@ body.edx-with-utility-chrome header.topbar .edxHeaderSearchBox {
   justify-content: center;
   border: 1px solid rgba(255, 255, 255, 0.14);
   background: rgba(255, 255, 255, 0.03);
-  color: rgba(229, 235, 255, 0.94);
+  color: rgba(236, 236, 236, 0.94);
 }
 
 .edxHeaderTopicEmpty {
@@ -181,10 +194,73 @@ body.edx-with-utility-chrome header.topbar .edxHeaderSearchBox {
 }
 
 @media (max-width: 900px) {
+  .edxHeaderSearchRoot {
+    width: auto;
+    flex: 0 0 auto;
+  }
+
+  .edxHeaderSearchRoot:not(.edxHeaderSearchRootDetached) .edxHeaderSearchBox {
+    width: 34px;
+    min-width: 34px;
+    height: 34px;
+    min-height: 34px;
+    padding: 0;
+    border-radius: 999px;
+    justify-content: center;
+    gap: 0;
+  }
+
+  .edxHeaderSearchRoot:not(.edxHeaderSearchRootDetached) .edxHeaderSearchInput,
+  .edxHeaderSearchRoot:not(.edxHeaderSearchRootDetached) .edxHeaderSearchClear {
+    display: none !important;
+  }
+
+  .edxHeaderSearchRootDetached {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .edxHeaderSearchRootDetached.edxHeaderSearchRootOpen {
+    z-index: 12070 !important;
+  }
+
+  .edxHeaderSearchRootDetached .edxHeaderSearchBox {
+    width: 100% !important;
+    min-width: 0 !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    padding: 0 10px !important;
+    border-radius: 8px !important;
+    justify-content: flex-start !important;
+    gap: 8px !important;
+    background: rgba(58, 58, 58, 0.98) !important;
+    border: 1px solid rgba(255, 255, 255, 0.24) !important;
+    color: #f2f2f2 !important;
+    box-shadow: none !important;
+  }
+
+  .edxHeaderSearchRootDetached .edxHeaderSearchInput {
+    display: block !important;
+    width: 100%;
+    color: #f2f2f2 !important;
+    font-size: 0.78rem !important;
+  }
+
+  .edxHeaderSearchRootDetached .edxHeaderSearchInput::placeholder {
+    color: rgba(242, 242, 242, 0.72) !important;
+  }
+
+  .edxHeaderSearchRootDetached .edxHeaderSearchClear {
+    display: inline-flex !important;
+    border-color: rgba(255, 255, 255, 0.22) !important;
+    color: #f2f2f2 !important;
+  }
+
   .edxHeaderSearchDropdown {
     left: auto;
     right: 0;
     width: min(420px, calc(100vw - 16px));
+    z-index: 12060 !important;
   }
 
   .edxHeaderTopicGrid {

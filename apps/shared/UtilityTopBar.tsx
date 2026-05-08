@@ -12,6 +12,7 @@ import {
 import { FiActivity, FiBookOpen, FiGlobe, FiHeadphones, FiMoreHorizontal, FiSettings, FiVolume2 } from "react-icons/fi";
 import "./utilityTopBar.css";
 import "./chromeTopbarAlignment.css";
+import { localAppUrl } from "./localAppUrl";
 
 const K_THEME = "edx_prefs_theme";
 const K_FONT = "edx_prefs_font";
@@ -163,15 +164,15 @@ export function UtilityTopBar() {
   }, []);
 
   const docsBase = useMemo(
-    () => ((typeof process !== "undefined" && process.env.NEXT_PUBLIC_DOCS_URL) || "").trim() || "http://localhost:3005",
+    () => localAppUrl((typeof process !== "undefined" && process.env.NEXT_PUBLIC_DOCS_URL) || "", 3005),
     [],
   );
   const protocolBase = useMemo(
-    () => ((typeof process !== "undefined" && process.env.NEXT_PUBLIC_EDX_PROTOCOL_URL) || "").trim() || "http://localhost:3010",
+    () => localAppUrl((typeof process !== "undefined" && process.env.NEXT_PUBLIC_EDX_PROTOCOL_URL) || "", 3010),
     [],
   );
   const consoleBase = useMemo(
-    () => ((typeof process !== "undefined" && process.env.NEXT_PUBLIC_CONSOLE_URL) || "").trim() || "http://localhost:3001",
+    () => localAppUrl((typeof process !== "undefined" && process.env.NEXT_PUBLIC_CONSOLE_URL) || "", 3001),
     [],
   );
   const shoutItems = useMemo(() => {
@@ -275,13 +276,13 @@ export function UtilityTopBar() {
         <div className="edxUtilityCluster">
           <div className="edxUtilityLangWrap edxUtilityLangWrapPlain">
             <FiGlobe size={14} strokeWidth={2} aria-hidden />
-            <span className="edxUtilityLangHeading">Language</span>
             <select className="edxUtilitySelectLabeled" aria-label="Language" value={locale} onChange={onLocaleChange}>
-              <option value="en">English</option>
-              <option value="hi">हिन्दी</option>
-              <option value="fr">Français</option>
-              <option value="de">Deutsch</option>
-              <option value="zh">中文</option>
+              <option value="en">EN</option>
+              <option value="hi">HI</option>
+              <option value="ta">TN</option>
+              <option value="fr">FR</option>
+              <option value="de">DE</option>
+              <option value="zh">ZH</option>
             </select>
           </div>
           <div className="edxUtilityMenuShell">

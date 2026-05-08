@@ -2,14 +2,12 @@
 
 import { FiGithub, FiLinkedin, FiTwitter } from "react-icons/fi";
 import "./edxSiteFooter.css";
+import { localAppUrl } from "./localAppUrl";
 
-const docsUrl = (typeof process !== "undefined" && process.env.NEXT_PUBLIC_DOCS_URL?.trim()) || "http://localhost:3005";
-const consoleUrl =
-  (typeof process !== "undefined" && process.env.NEXT_PUBLIC_CONSOLE_URL?.trim()) || "http://localhost:3001";
-const protocolUrl =
-  (typeof process !== "undefined" && process.env.NEXT_PUBLIC_EDX_PROTOCOL_URL?.trim()) || "http://localhost:3010";
-const aboutUrl =
-  (typeof process !== "undefined" && process.env.NEXT_PUBLIC_ABOUT_URL?.trim()) || "http://localhost:3010/about";
+const docsUrl = localAppUrl(typeof process !== "undefined" ? process.env.NEXT_PUBLIC_DOCS_URL : "", 3005);
+const consoleUrl = localAppUrl(typeof process !== "undefined" ? process.env.NEXT_PUBLIC_CONSOLE_URL : "", 3001);
+const protocolUrl = localAppUrl(typeof process !== "undefined" ? process.env.NEXT_PUBLIC_EDX_PROTOCOL_URL : "", 3010);
+const aboutUrl = localAppUrl(typeof process !== "undefined" ? process.env.NEXT_PUBLIC_ABOUT_URL : "", 3010, "/about");
 
 const social = [
   { label: "EDX on GitHub", href: "https://github.com/topics/open-source", Icon: FiGithub },

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { Suspense, useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { FiGrid } from "react-icons/fi";
 import { WalletControl } from "../../../shared/WalletControl";
@@ -24,12 +24,18 @@ import { Stage3Curator } from "../../factory/components/stages/Stage3Curator";
 import { Stage4Assembly } from "../../factory/components/stages/Stage4Assembly";
 import { Stage5Live } from "../../factory/components/stages/Stage5Live";
 
+const NEWS_URL = process.env.NEXT_PUBLIC_NEWS_URL || "http://localhost:3003";
+const MARKET_URL = process.env.NEXT_PUBLIC_MARKET_URL || "http://localhost:3006";
+const OFFICE_URL = process.env.NEXT_PUBLIC_OFFICE_URL || "http://localhost:3007";
+const ASSEMBLY_URL = process.env.NEXT_PUBLIC_ASSEMBLY_URL || "http://localhost:3002";
+const FINANCE_URL = process.env.NEXT_PUBLIC_FINANCE_URL || "http://localhost:3004";
+
 const NAV_ITEMS = [
-  { key: "news", label: "EDX News", href: "http://localhost:3003", glyph: "N" },
-  { key: "market", label: "EDX Markets", href: "http://localhost:3006", glyph: "M" },
-  { key: "office", label: "EDX Office", href: "http://localhost:3007", glyph: "◇" },
-  { key: "forum", label: "EDX Assembly", href: "http://localhost:3002", glyph: "A" },
-  { key: "reserve", label: "EDX Finance", href: "http://localhost:3004", glyph: "R" },
+  { key: "news", label: "EDX News", href: NEWS_URL, glyph: "N" },
+  { key: "market", label: "EDX Markets", href: MARKET_URL, glyph: "M" },
+  { key: "office", label: "EDX Office", href: OFFICE_URL, glyph: "◇" },
+  { key: "forum", label: "EDX Assembly", href: ASSEMBLY_URL, glyph: "A" },
+  { key: "reserve", label: "EDX Finance", href: FINANCE_URL, glyph: "R" },
 ];
 
 function emptyDraft(now: number): MarketDraftForm {
@@ -56,7 +62,7 @@ function emptyDraft(now: number): MarketDraftForm {
   };
 }
 
-export default function FullscaleFactoryPage() {
+function FullscaleFactoryPageInner() {
   const officeApp = NAV_ITEMS.find((item) => item.key === "office")!;
   const params = useSearchParams();
   const queryDraftId = params.get("draft_id") || "";
@@ -232,5 +238,13 @@ export default function FullscaleFactoryPage() {
         {stage === 5 ? <Stage5Live draft={draft} status={status} onSeed={() => patchDraft({ seedAmount: 1000 })} onClaim={() => window.alert("Claim transaction queued.")} /> : null}
       </WizardShell>
     </main>
+  );
+}
+
+export default function FullscaleFactoryPage() {
+  return (
+    <Suspense fallback={<main className="page"><section className="panel">Loading…</section></main>}>
+      <FullscaleFactoryPageInner />
+    </Suspense>
   );
 }

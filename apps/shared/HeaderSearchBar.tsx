@@ -5,7 +5,7 @@ import {
   FiActivity,
   FiClock,
   FiDollarSign,
-  FiFlame,
+  FiZap,
   FiFlag,
   FiGlobe,
   FiSearch,
@@ -22,6 +22,7 @@ export function HeaderSearchBar({ placeholder = "Search" }: HeaderSearchBarProps
   const [value, setValue] = useState("");
   const [open, setOpen] = useState(false);
   const [quickFilter, setQuickFilter] = useState("new");
+  const [isMobile, setIsMobile] = useState(false);
   const rootRef = useRef<HTMLDivElement | null>(null);
 
   const quickFilters = useMemo(
@@ -43,7 +44,7 @@ export function HeaderSearchBar({ placeholder = "Search" }: HeaderSearchBarProps
       { id: "middle-east", label: "Middle East", Icon: FiGlobe },
       { id: "crypto", label: "Crypto", Icon: FiDollarSign },
       { id: "sports", label: "Sports", Icon: FiActivity },
-      { id: "pop-culture", label: "Pop Culture", Icon: FiFlame },
+      { id: "pop-culture", label: "Pop Culture", Icon: FiZap },
       { id: "tech", label: "Tech", Icon: FiSearch },
       { id: "ai", label: "AI", Icon: FiClock },
     ],
@@ -72,9 +73,42 @@ export function HeaderSearchBar({ placeholder = "Search" }: HeaderSearchBarProps
     };
   }, [open]);
 
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const mqMobile = window.matchMedia("(max-width: 900px)");
+    const update = () => setIsMobile(mqMobile.matches);
+    update();
+    mqMobile.addEventListener("change", update);
+    return () => mqMobile.removeEventListener("change", update);
+  }, []);
+
   return (
-    <div ref={rootRef} className="edxHeaderSearchRoot">
-      <div className="edxHeaderSearchBox">
+    <div ref={rootRef} className={`edxHeaderSearchRoot${isMobile ? " edxHeaderSearchRootDetached" : ""}${open ? " edxHeaderSearchRootOpen" : ""}`}>
+      {open && isMobile ? (
+        <button
+          type="button"
+          className="edxHeaderSearchBackdrop"
+          aria-label="Close search"
+          onClick={() => setOpen(false)}
+        />
+      ) : null}
+      <div
+        className="edxHeaderSearchBox"
+        role={isMobile ? "button" : undefined}
+        tabIndex={isMobile ? 0 : undefined}
+        aria-label={isMobile ? "Open search" : undefined}
+        onClick={isMobile ? () => setOpen(true) : undefined}
+        onKeyDown={
+          isMobile
+            ? (e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  setOpen(true);
+                }
+              }
+            : undefined
+        }
+      >
         <FiSearch size={14} aria-hidden="true" />
         <input
           className="edxHeaderSearchInput"

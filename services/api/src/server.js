@@ -7,9 +7,8 @@ import { fileURLToPath } from "node:url";
 
 const app = Fastify({ logger: true });
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const REPO_ROOT = path.resolve(__dirname, "../../.."); // /services/api/src -> / (repo root)
+const currentDirPath = typeof __dirname !== "undefined" ? __dirname : path.dirname(fileURLToPath(import.meta.url));
+const REPO_ROOT = path.resolve(currentDirPath, "../../.."); // /services/api/src -> / (repo root)
 const ANVIL_FUND_SCRIPT = path.join(REPO_ROOT, "protocol/evm/anvil-fund.sh");
 
 function isValidEvmAddress(addr) {
@@ -20,9 +19,15 @@ function isLoopbackIp(ip) {
   if (typeof ip !== "string") return false;
   return ip === "127.0.0.1" || ip === "::1" || ip.startsWith("::ffff:127.");
 }
-await app.register(jwt, { secret: "edx-dev-secret" });
-await app.register(cors, {
-  origin: [/^http:\/\/localhost:30\d{2}$/],
+app.register(jwt, { secret: "edx-dev-secret" });
+app.register(cors, {
+  origin(origin, cb) {
+    if (!origin) return cb(null, true);
+    const allowed =
+      /^http:\/\/localhost:(3001|3002|3003|3004|3005|3006|3007|3010)$/.test(origin) ||
+      /^https:\/\/([a-z0-9-]+\.)?edx\.watch$/.test(origin);
+    cb(null, allowed);
+  },
   credentials: true,
   methods: ["GET", "POST", "OPTIONS"],
 });
@@ -683,4 +688,8 @@ app.get("/treasury/epochs/:id/distribution", async (req) => {
   return epoch || { epochId: Number(req.params.id), netFees: 0, pools: {} };
 });
 
-app.listen({ host: "0.0.0.0", port: Number(process.env.API_PORT || 4000) });
+export { app };
+
+if (!process.env.NETLIFY && !process.env.AWS_LAMBDA_FUNCTION_NAME) {
+  app.listen({ host: "0.0.0.0", port: Number(process.env.API_PORT || 4000) });
+}

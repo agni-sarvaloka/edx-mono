@@ -2,7 +2,7 @@
 
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { FiCheckCircle, FiCopy, FiDroplet, FiHelpCircle, FiLayers, FiLogOut, FiMoreHorizontal, FiPlusCircle, FiRefreshCw, FiSettings, FiXCircle } from "react-icons/fi";
+import { FiCheckCircle, FiCopy, FiCreditCard, FiDroplet, FiHelpCircle, FiLayers, FiLogOut, FiMoreHorizontal, FiPlusCircle, FiRefreshCw, FiSettings, FiXCircle } from "react-icons/fi";
 import { getPreferredEvmProvider, setPreferredEvmProvider } from "./evmProvider";
 import { getLocalCurrency, setLocalCurrency, type LocalCurrency } from "./currencyPref";
 import { useFeedback } from "./FeedbackProvider";
@@ -67,6 +67,7 @@ type WalletControlProps = {
   setWalletChain: (chain: WalletChain) => void;
   connectWallet: () => void;
   disconnectWallet: () => void;
+  compact?: boolean;
 };
 
 /** Deterministic demo Spectre (XPS) amount from wallet string — not on-chain. */
@@ -236,6 +237,7 @@ export function WalletControl({
   setWalletChain,
   connectWallet,
   disconnectWallet,
+  compact = false,
 }: WalletControlProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [popupStyle, setPopupStyle] = useState<React.CSSProperties>({});
@@ -1797,22 +1799,24 @@ export function WalletControl({
           <button
             ref={buttonRef}
             type="button"
-            className={walletAddress ? "walletControlButton walletControlButtonConnected" : "walletControlButton"}
+            className={`${walletAddress ? "walletControlButton walletControlButtonConnected" : "walletControlButton"}${compact ? " walletControlButtonCompact" : ""}`}
             onClick={() => setMenuOpen((v) => !v)}
             aria-label="Open wallet popup"
             aria-expanded={menuOpen}
-            style={{ boxShadow: "none" }}
+            style={compact ? { boxShadow: "none", width: 38, minWidth: 38, maxWidth: 38, height: 38, minHeight: 38, padding: 0, borderRadius: 10 } : { boxShadow: "none" }}
           >
             <span className="walletControlIcon" aria-hidden="true">
-              {walletAddress ? <FiCheckCircle size={15} /> : <FiXCircle size={15} />}
+              {compact ? <FiCreditCard size={17} /> : walletAddress ? <FiCheckCircle size={15} /> : <FiXCircle size={15} />}
             </span>
-            <span className="walletControlMain">
-              <span className="walletControlAddress">{walletLabel}</span>
-              <span className="walletSpectreRow">
-                <span className="walletSpectreValue">{compactSpectreValue}</span>
-                <span className="walletSpectreBadge">{SPECTRE_TICKER}</span>
+            {!compact ? (
+              <span className="walletControlMain">
+                <span className="walletControlAddress">{walletLabel}</span>
+                <span className="walletSpectreRow">
+                  <span className="walletSpectreValue">{compactSpectreValue}</span>
+                  <span className="walletSpectreBadge">{SPECTRE_TICKER}</span>
+                </span>
               </span>
-            </span>
+            ) : null}
           </button>
         </div>
       </div>

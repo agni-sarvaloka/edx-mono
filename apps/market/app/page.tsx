@@ -11,6 +11,8 @@ import {
   FiGlobe,
   FiGrid,
   FiList,
+  FiMenu,
+  FiPlus,
   FiShield,
   FiTrendingUp,
 } from "react-icons/fi";
@@ -28,14 +30,20 @@ import { clearWalletSession, persistWalletSession, restoreWalletSession } from "
 import { BrandGeoCluster } from "../../shared/BrandGeoCluster";
 import { SidebarCreateAction } from "../../shared/SidebarCreateAction";
 import { useWorkspaceShellHeight } from "../../shared/useWorkspaceShellHeight";
+import { localAppUrl } from "../../shared/localAppUrl";
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
+const API_BASE = localAppUrl(process.env.NEXT_PUBLIC_API_URL, 4000);
+const NEWS_URL = localAppUrl(process.env.NEXT_PUBLIC_NEWS_URL, 3003);
+const MARKET_URL = localAppUrl(process.env.NEXT_PUBLIC_MARKET_URL, 3006);
+const OFFICE_URL = localAppUrl(process.env.NEXT_PUBLIC_OFFICE_URL, 3007);
+const ASSEMBLY_URL = localAppUrl(process.env.NEXT_PUBLIC_ASSEMBLY_URL, 3002);
+const FINANCE_URL = localAppUrl(process.env.NEXT_PUBLIC_FINANCE_URL, 3004);
 const NAV_ITEMS = [
-  { key: "news", label: "EDX News", href: "http://localhost:3003", glyph: "N" },
-  { key: "market", label: "EDX Markets", href: "http://localhost:3006", glyph: "M" },
-  { key: "office", label: "EDX Office", href: "http://localhost:3007", glyph: "◇" },
-  { key: "forum", label: "EDX Assembly", href: "http://localhost:3002", glyph: "A" },
-  { key: "reserve", label: "EDX Finance", href: "http://localhost:3004", glyph: "R" },
+  { key: "news", label: "EDX News", href: NEWS_URL, glyph: "N" },
+  { key: "market", label: "EDX Markets", href: MARKET_URL, glyph: "M" },
+  { key: "office", label: "EDX Office", href: OFFICE_URL, glyph: "◇" },
+  { key: "forum", label: "EDX Assembly", href: ASSEMBLY_URL, glyph: "A" },
+  { key: "reserve", label: "EDX Finance", href: FINANCE_URL, glyph: "R" },
 ];
 
 const LIVE_MARKETS = [
@@ -53,6 +61,9 @@ export default function MarketPage() {
   const [isMobile, setIsMobile] = useState(false);
   const [headerSection, setHeaderSection] = useState<"trade" | "watchlist" | "portfolio">("trade");
   const [marketCategory, setMarketCategory] = useState("All");
+  const [categoryMenuOpen, setCategoryMenuOpen] = useState(false);
+  const [visibleCategoryCount, setVisibleCategoryCount] = useState(4);
+  const [mobileActionMenuOpen, setMobileActionMenuOpen] = useState(false);
   const [markets, setMarkets] = useState(LIVE_MARKETS);
   const [selectedMarket, setSelectedMarket] = useState(LIVE_MARKETS[0].id);
   const [side, setSide] = useState("buy");
@@ -128,6 +139,23 @@ export default function MarketPage() {
       mqMid.removeEventListener("change", update);
     };
   }, []);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const updateVisible = () => {
+      const w = window.innerWidth;
+      if (w <= 360) setVisibleCategoryCount(2);
+      else if (w <= 420) setVisibleCategoryCount(3);
+      else setVisibleCategoryCount(4);
+    };
+    updateVisible();
+    window.addEventListener("resize", updateVisible);
+    return () => window.removeEventListener("resize", updateVisible);
+  }, []);
+
+  useEffect(() => {
+    if (!isMobile) setMobileActionMenuOpen(false);
+  }, [isMobile]);
 
   const shellGap = "clamp(8px, 1.1vw, 14px)";
   const collapsedRailPx = 56;
@@ -257,35 +285,95 @@ export default function MarketPage() {
               <AppLauncherMenu items={NAV_ITEMS} activeKey={activeApp.key} onItemClick={() => setMenuOpen(false)} />
             ) : null}
           </div>
-          <HeaderSearchBar placeholder="Search" />
+          {!isMobile ? <HeaderSearchBar placeholder="Search" /> : null}
           <HeaderNotifications />
-          <HowItWorksTrigger />
-          <WalletControl
-            walletAddress={walletAddress}
-            walletStatus={walletStatus}
-            walletChain={walletChain}
-            setWalletChain={setWalletChain}
-            connectWallet={connectWallet}
-            disconnectWallet={disconnectWallet}
-          />
+          {!isMobile ? <HowItWorksTrigger /> : null}
+          {!isMobile ? (
+            <WalletControl
+              walletAddress={walletAddress}
+              walletStatus={walletStatus}
+              walletChain={walletChain}
+              setWalletChain={setWalletChain}
+              connectWallet={connectWallet}
+              disconnectWallet={disconnectWallet}
+            />
+          ) : null}
           <ProfileAvatarLink />
         </div>
       </header>
       <div className="marketCategorySlick" aria-label="Market categories">
         <div className="marketCategorySlickInner">
-          {marketCategories.map(({ label, Icon }) => (
+          {(isMobile ? marketCategories.slice(0, visibleCategoryCount) : marketCategories).map(({ label, Icon }) => (
             <button
               key={label}
               type="button"
               className={marketCategory === label ? "marketCategoryChip marketCategoryChipActive" : "marketCategoryChip"}
-              onClick={() => setMarketCategory(label)}
+              onClick={() => {
+                setMarketCategory(label);
+                setCategoryMenuOpen(false);
+              }}
             >
               <Icon size={14} aria-hidden="true" />
               <span>{label}</span>
             </button>
           ))}
+          {isMobile && marketCategories.length > visibleCategoryCount ? (
+            <button
+              type="button"
+              className="marketCategoryChip"
+              aria-label="Open category menu"
+              onClick={() => setCategoryMenuOpen((v) => !v)}
+            >
+              <FiMenu size={14} aria-hidden="true" />
+              <span>More</span>
+            </button>
+          ) : null}
         </div>
+        {isMobile && categoryMenuOpen ? (
+          <div
+            style={{
+              position: "absolute",
+              right: 8,
+              top: "calc(100% + 6px)",
+              zIndex: 95,
+              display: "grid",
+              gap: 6,
+              width: "min(220px, calc(100vw - 16px))",
+              maxHeight: "46vh",
+              overflowY: "auto",
+              padding: "8px",
+              borderRadius: 10,
+              border: "1px solid rgba(255,255,255,0.18)",
+              background: "#3f3f3f",
+              boxShadow: "0 10px 24px rgba(0,0,0,0.32)",
+            }}
+          >
+            {marketCategories.map(({ label, Icon }) => (
+              <button
+                key={`menu-${label}`}
+                type="button"
+                className={marketCategory === label ? "marketCategoryChip marketCategoryChipActive" : "marketCategoryChip"}
+                onClick={() => {
+                  setMarketCategory(label);
+                  setCategoryMenuOpen(false);
+                }}
+                style={{ justifyContent: "flex-start" }}
+              >
+                <Icon size={14} aria-hidden="true" />
+                <span>{label}</span>
+              </button>
+            ))}
+          </div>
+        ) : null}
       </div>
+      {isMobile ? (
+        <div className="mobileSearchBarStrip" aria-label="Search bar">
+          <div className="mobileSearchBarStripInner">
+            <HeaderSearchBar placeholder="Search" />
+            <HowItWorksTrigger />
+          </div>
+        </div>
+      ) : null}
 
       <section className="workspaceShell" style={shellStyle}>
         <aside ref={railSeam.asideRef} className={`workspaceSidebar${sidebarCollapsed && !isMobile ? " workspaceSidebarCollapsed" : ""}`}>
@@ -300,40 +388,142 @@ export default function MarketPage() {
           ) : null}
 
           <div className="sidebarStack">
-            <SidebarCreateAction
-              sidebarCollapsed={sidebarCollapsed && !isMobile}
-              items={[{ label: "New trade", href: "/new?type=trade" }]}
-            />
-            <button
-              type="button"
-              onClick={() => setActivePanel("board")}
-              className={activePanel === "board" ? "tab tabActive" : "tab"}
-              title="Board + Ticket"
-              data-sidebar-tip="Board + Ticket"
-              style={{ padding: "6px 8px" }}
-            >
-              <span style={{ display: "flex", alignItems: "center", justifyContent: sidebarCollapsed ? "center" : "flex-start", gap: 8, width: "100%" }}>
-                <span style={{ display: "inline-flex", color: "#5a5a5a" }} aria-hidden="true">
-                  <FiBarChart2 size={18} />
-                </span>
-                {!sidebarCollapsed ? <span className="sidebarNavLabel">Board + Ticket</span> : null}
-              </span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setActivePanel("orders")}
-              className={activePanel === "orders" ? "tab tabActive" : "tab"}
-              title="Recent Orders"
-              data-sidebar-tip="Recent Orders"
-              style={{ padding: "6px 8px" }}
-            >
-              <span style={{ display: "flex", alignItems: "center", justifyContent: sidebarCollapsed ? "center" : "flex-start", gap: 8, width: "100%" }}>
-                <span style={{ display: "inline-flex", color: "#5a5a5a" }} aria-hidden="true">
-                  <FiList size={18} />
-                </span>
-                {!sidebarCollapsed ? <span className="sidebarNavLabel">Recent Orders</span> : null}
-              </span>
-            </button>
+            {isMobile ? (
+              <>
+                <button
+                  type="button"
+                  className={headerSection === "trade" ? "tab tabActive mobileBottomNavItem" : "tab mobileBottomNavItem"}
+                  title="Trade"
+                  onClick={() => {
+                    setHeaderSection("trade");
+                    setActivePanel("board");
+                  }}
+                >
+                  <span style={{ display: "inline-flex", flexDirection: "column", alignItems: "center", gap: 3 }}>
+                    <FiTrendingUp size={18} aria-hidden="true" />
+                    <span className="sidebarNavLabel">Trade</span>
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  className={headerSection === "watchlist" ? "tab tabActive mobileBottomNavItem" : "tab mobileBottomNavItem"}
+                  title="Watchlist"
+                  onClick={() => setHeaderSection("watchlist")}
+                >
+                  <span style={{ display: "inline-flex", flexDirection: "column", alignItems: "center", gap: 3 }}>
+                    <FiActivity size={18} aria-hidden="true" />
+                    <span className="sidebarNavLabel">Watchlist</span>
+                  </span>
+                </button>
+                <div className="mobileBottomActionHubWrap">
+                  <button
+                    type="button"
+                    className="mobileBottomActionHub"
+                    aria-label="Open market actions"
+                    onClick={() => setMobileActionMenuOpen((v) => !v)}
+                  >
+                    <span style={{ display: "inline-flex", flexDirection: "column", alignItems: "center", gap: 3 }}>
+                      <FiPlus size={18} aria-hidden="true" />
+                      <span className="sidebarNavLabel">Actions</span>
+                    </span>
+                  </button>
+                  {mobileActionMenuOpen ? (
+                    <div className="mobileBottomActionMenu">
+                      <Link
+                        href="/new?type=trade"
+                        className="mobileBottomActionMenuItem"
+                        onClick={() => setMobileActionMenuOpen(false)}
+                      >
+                        <FiPlus size={16} aria-hidden="true" />
+                        <span>New trade</span>
+                      </Link>
+                      <button
+                        type="button"
+                        className="mobileBottomActionMenuItem"
+                        onClick={() => {
+                          setActivePanel("board");
+                          setMobileActionMenuOpen(false);
+                        }}
+                      >
+                        <FiBarChart2 size={16} aria-hidden="true" />
+                        <span>Board + Ticket</span>
+                      </button>
+                      <button
+                        type="button"
+                        className="mobileBottomActionMenuItem"
+                        onClick={() => {
+                          setActivePanel("orders");
+                          setMobileActionMenuOpen(false);
+                        }}
+                      >
+                        <FiList size={16} aria-hidden="true" />
+                        <span>Recent Orders</span>
+                      </button>
+                    </div>
+                  ) : null}
+                </div>
+                <button
+                  type="button"
+                  className={headerSection === "portfolio" ? "tab tabActive mobileBottomNavItem" : "tab mobileBottomNavItem"}
+                  title="Portfolio"
+                  onClick={() => setHeaderSection("portfolio")}
+                >
+                  <span style={{ display: "inline-flex", flexDirection: "column", alignItems: "center", gap: 3 }}>
+                    <FiBriefcase size={18} aria-hidden="true" />
+                    <span className="sidebarNavLabel">Portfolio</span>
+                  </span>
+                </button>
+                <div className="mobileBottomNavItem mobileBottomWalletItem">
+                  <WalletControl
+                    walletAddress={walletAddress}
+                    walletStatus={walletStatus}
+                    walletChain={walletChain}
+                    setWalletChain={setWalletChain}
+                    connectWallet={connectWallet}
+                    disconnectWallet={disconnectWallet}
+                    compact
+                  />
+                  <span className="sidebarNavLabel">Wallet</span>
+                </div>
+              </>
+            ) : (
+              <>
+                <SidebarCreateAction
+                  sidebarCollapsed={sidebarCollapsed && !isMobile}
+                  items={[{ label: "New trade", href: "/new?type=trade" }]}
+                />
+                <button
+                  type="button"
+                  onClick={() => setActivePanel("board")}
+                  className={activePanel === "board" ? "tab tabActive" : "tab"}
+                  title="Board + Ticket"
+                  data-sidebar-tip="Board + Ticket"
+                  style={{ padding: "6px 8px" }}
+                >
+                  <span style={{ display: "flex", alignItems: "center", justifyContent: sidebarCollapsed ? "center" : "flex-start", gap: 8, width: "100%" }}>
+                    <span style={{ display: "inline-flex", color: "#5a5a5a" }} aria-hidden="true">
+                      <FiBarChart2 size={18} />
+                    </span>
+                    <span className="sidebarNavLabel">Board + Ticket</span>
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActivePanel("orders")}
+                  className={activePanel === "orders" ? "tab tabActive" : "tab"}
+                  title="Recent Orders"
+                  data-sidebar-tip="Recent Orders"
+                  style={{ padding: "6px 8px" }}
+                >
+                  <span style={{ display: "flex", alignItems: "center", justifyContent: sidebarCollapsed ? "center" : "flex-start", gap: 8, width: "100%" }}>
+                    <span style={{ display: "inline-flex", color: "#5a5a5a" }} aria-hidden="true">
+                      <FiList size={18} />
+                    </span>
+                    <span className="sidebarNavLabel">Recent Orders</span>
+                  </span>
+                </button>
+              </>
+            )}
           </div>
 
           {!sidebarCollapsed ? <p className="status sidebarTitle">Pick a view and execute directly from center workspace.</p> : null}

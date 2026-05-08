@@ -17,13 +17,20 @@ import { clearWalletSession, persistWalletSession, restoreWalletSession } from "
 import { BrandGeoCluster } from "../../shared/BrandGeoCluster";
 import { SidebarCreateAction } from "../../shared/SidebarCreateAction";
 import { useWorkspaceShellHeight } from "../../shared/useWorkspaceShellHeight";
+import { localAppUrl } from "../../shared/localAppUrl";
+
+const NEWS_URL = localAppUrl(process.env.NEXT_PUBLIC_NEWS_URL, 3003);
+const MARKET_URL = localAppUrl(process.env.NEXT_PUBLIC_MARKET_URL, 3006);
+const OFFICE_URL = localAppUrl(process.env.NEXT_PUBLIC_OFFICE_URL, 3007);
+const ASSEMBLY_URL = localAppUrl(process.env.NEXT_PUBLIC_ASSEMBLY_URL, 3002);
+const FINANCE_URL = localAppUrl(process.env.NEXT_PUBLIC_FINANCE_URL, 3004);
 
 const NAV_ITEMS = [
-  { key: "news", label: "EDX News", href: "http://localhost:3003", glyph: "N" },
-  { key: "market", label: "EDX Markets", href: "http://localhost:3006", glyph: "M" },
-  { key: "office", label: "EDX Office", href: "http://localhost:3007", glyph: "◇" },
-  { key: "forum", label: "EDX Assembly", href: "http://localhost:3002", glyph: "A" },
-  { key: "reserve", label: "EDX Finance", href: "http://localhost:3004", glyph: "R" },
+  { key: "news", label: "EDX News", href: NEWS_URL, glyph: "N" },
+  { key: "market", label: "EDX Markets", href: MARKET_URL, glyph: "M" },
+  { key: "office", label: "EDX Office", href: OFFICE_URL, glyph: "◇" },
+  { key: "forum", label: "EDX Assembly", href: ASSEMBLY_URL, glyph: "A" },
+  { key: "reserve", label: "EDX Finance", href: FINANCE_URL, glyph: "R" },
 ];
 
 function WireIcon({ shape }: { shape: "technical" | "dev" | "guides" | "section" }) {
@@ -315,20 +322,30 @@ export default function DocsPage() {
               <AppLauncherMenu items={NAV_ITEMS} activeKey="" onItemClick={() => setMenuOpen(false)} />
             ) : null}
           </div>
-          <HeaderSearchBar placeholder="Search" />
+          {!isMobile ? <HeaderSearchBar placeholder="Search" /> : null}
           <HeaderNotifications />
-          <HowItWorksTrigger />
-          <WalletControl
-            walletAddress={walletAddress}
-            walletStatus={walletStatus}
-            walletChain={walletChain}
-            setWalletChain={setWalletChain}
-            connectWallet={connectWallet}
-            disconnectWallet={disconnectWallet}
-          />
+          {!isMobile ? <HowItWorksTrigger /> : null}
+          {!isMobile ? (
+            <WalletControl
+              walletAddress={walletAddress}
+              walletStatus={walletStatus}
+              walletChain={walletChain}
+              setWalletChain={setWalletChain}
+              connectWallet={connectWallet}
+              disconnectWallet={disconnectWallet}
+            />
+          ) : null}
           <ProfileAvatarLink />
         </div>
       </header>
+      {isMobile ? (
+        <div className="mobileSearchBarStrip" aria-label="Search bar">
+          <div className="mobileSearchBarStripInner">
+            <HeaderSearchBar placeholder="Search" />
+            <HowItWorksTrigger />
+          </div>
+        </div>
+      ) : null}
       <section className="workspaceShell" style={shellStyle}>
         <aside ref={railSeam.asideRef} className={`workspaceSidebar${sidebarCollapsed && !isMobile ? " workspaceSidebarCollapsed" : ""}`}>
           {isMobile ? (
@@ -358,7 +375,7 @@ export default function DocsPage() {
                 <span style={{ display: "inline-flex", color: "#5a5a5a" }} aria-hidden="true">
                   <WireIcon shape="section" />
                 </span>
-                {!sidebarCollapsed ? <span className="sidebarNavLabel">Catalog</span> : null}
+                <span className="sidebarNavLabel">Catalog</span>
               </span>
             </button>
             <button
@@ -373,9 +390,23 @@ export default function DocsPage() {
                 <span style={{ display: "inline-flex", color: "#5a5a5a" }} aria-hidden="true">
                   <WireIcon shape="dev" />
                 </span>
-                {!sidebarCollapsed ? <span className="sidebarNavLabel">Ops</span> : null}
+                <span className="sidebarNavLabel">Ops</span>
               </span>
             </button>
+            {isMobile ? (
+              <div className="mobileBottomNavItem mobileBottomWalletItem">
+                <WalletControl
+                  walletAddress={walletAddress}
+                  walletStatus={walletStatus}
+                  walletChain={walletChain}
+                  setWalletChain={setWalletChain}
+                  connectWallet={connectWallet}
+                  disconnectWallet={disconnectWallet}
+                  compact
+                />
+                <span className="sidebarNavLabel">Wallet</span>
+              </div>
+            ) : null}
           </div>
 
           {!sidebarCollapsed ? <p className="status sidebarTitle">Filter docs by category and search query.</p> : null}

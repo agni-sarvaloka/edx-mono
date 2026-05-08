@@ -11,6 +11,8 @@ import {
   FiFileText,
   FiGlobe,
   FiGrid,
+  FiMenu,
+  FiPlus,
   FiLayers,
   FiLifeBuoy,
   FiSend,
@@ -25,6 +27,7 @@ import { HeaderSearchBar } from "../../shared/HeaderSearchBar";
 import { HowItWorksTrigger } from "../../shared/HowItWorksTrigger";
 import { HeaderNotifications } from "../../shared/HeaderNotifications";
 import { useWorkspaceShellHeight } from "../../shared/useWorkspaceShellHeight";
+import { localAppUrl } from "../../shared/localAppUrl";
 import { getPreferredEvmProvider } from "../../shared/evmProvider";
 import { SidebarRailCollapseButton } from "../../shared/SidebarRailCollapseButton";
 import { useRailSeamPosition } from "../../shared/useRailSeamPosition";
@@ -33,13 +36,18 @@ import { BrandGeoCluster } from "../../shared/BrandGeoCluster";
 import { SidebarCreateAction } from "../../shared/SidebarCreateAction";
 import { EdxSiteFooter } from "../../shared/EdxSiteFooter";
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
+const API_BASE = localAppUrl(process.env.NEXT_PUBLIC_API_URL, 4000);
+const NEWS_URL = localAppUrl(process.env.NEXT_PUBLIC_NEWS_URL, 3003);
+const MARKET_URL = localAppUrl(process.env.NEXT_PUBLIC_MARKET_URL, 3006);
+const OFFICE_URL = localAppUrl(process.env.NEXT_PUBLIC_OFFICE_URL, 3007);
+const ASSEMBLY_URL = localAppUrl(process.env.NEXT_PUBLIC_ASSEMBLY_URL, 3002);
+const FINANCE_URL = localAppUrl(process.env.NEXT_PUBLIC_FINANCE_URL, 3004);
 const NAV_ITEMS = [
-  { key: "news", label: "EDX News", href: "http://localhost:3003", glyph: "N" },
-  { key: "market", label: "EDX Markets", href: "http://localhost:3006", glyph: "M" },
-  { key: "office", label: "EDX Office", href: "http://localhost:3007", glyph: "◇" },
-  { key: "forum", label: "EDX Assembly", href: "http://localhost:3002", glyph: "A" },
-  { key: "reserve", label: "EDX Finance", href: "http://localhost:3004", glyph: "R" },
+  { key: "news", label: "EDX News", href: NEWS_URL, glyph: "N" },
+  { key: "market", label: "EDX Markets", href: MARKET_URL, glyph: "M" },
+  { key: "office", label: "EDX Office", href: OFFICE_URL, glyph: "◇" },
+  { key: "forum", label: "EDX Assembly", href: ASSEMBLY_URL, glyph: "A" },
+  { key: "reserve", label: "EDX Finance", href: FINANCE_URL, glyph: "R" },
 ];
 
 function WireIcon({ shape }: { shape: "submitted" | "score" | "epoch" | "publish" }) {
@@ -57,6 +65,9 @@ export default function NewsPage() {
   const [isMobile, setIsMobile] = useState(false);
   const [headerSection, setHeaderSection] = useState<"journals" | "premiers">("journals");
   const [newsCategory, setNewsCategory] = useState("All");
+  const [categoryMenuOpen, setCategoryMenuOpen] = useState(false);
+  const [visibleCategoryCount, setVisibleCategoryCount] = useState(4);
+  const [mobileActionMenuOpen, setMobileActionMenuOpen] = useState(false);
   const [marketId, setMarketId] = useState("m-001");
   const [contentType, setContentType] = useState("article");
   const [uri, setUri] = useState("ipfs://sample");
@@ -149,6 +160,33 @@ export default function NewsPage() {
       mqMid.removeEventListener("change", update);
     };
   }, []);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const updateVisible = () => {
+      const w = window.innerWidth;
+      if (w <= 360) setVisibleCategoryCount(2);
+      else if (w <= 420) setVisibleCategoryCount(3);
+      else setVisibleCategoryCount(4);
+    };
+    updateVisible();
+    window.addEventListener("resize", updateVisible);
+    return () => window.removeEventListener("resize", updateVisible);
+  }, []);
+
+  useEffect(() => {
+    if (!isMobile) setMobileActionMenuOpen(false);
+  }, [isMobile]);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const header = document.querySelector("main.page > header.topbar") as HTMLElement | null;
+    if (!header) return;
+    const hr = header.getBoundingClientRect();
+    if (isMobile) {
+      document.documentElement.style.setProperty("--news-header-live-h", `${Math.round(hr.height)}px`);
+    }
+  }, [isMobile, headerSection, menuOpen]);
 
   const shellGap = "clamp(8px, 1.1vw, 14px)";
   const collapsedRailPx = 56;
@@ -269,35 +307,95 @@ export default function NewsPage() {
               <AppLauncherMenu items={NAV_ITEMS} activeKey={activeApp.key} onItemClick={() => setMenuOpen(false)} />
             ) : null}
           </div>
-          <HeaderSearchBar placeholder="Search" />
+          {!isMobile ? <HeaderSearchBar placeholder="Search" /> : null}
           <HeaderNotifications />
-          <HowItWorksTrigger />
-          <WalletControl
-            walletAddress={walletAddress}
-            walletStatus={walletStatus}
-            walletChain={walletChain}
-            setWalletChain={setWalletChain}
-            connectWallet={connectWallet}
-            disconnectWallet={disconnectWallet}
-          />
+          {!isMobile ? <HowItWorksTrigger /> : null}
+          {!isMobile ? (
+            <WalletControl
+              walletAddress={walletAddress}
+              walletStatus={walletStatus}
+              walletChain={walletChain}
+              setWalletChain={setWalletChain}
+              connectWallet={connectWallet}
+              disconnectWallet={disconnectWallet}
+            />
+          ) : null}
           <ProfileAvatarLink />
         </div>
       </header>
       <div className="newsCategorySlick" aria-label="News categories">
         <div className="newsCategorySlickInner">
-          {newsCategories.map(({ label, Icon }) => (
+          {(isMobile ? newsCategories.slice(0, visibleCategoryCount) : newsCategories).map(({ label, Icon }) => (
             <button
               key={label}
               type="button"
               className={newsCategory === label ? "newsCategoryChip newsCategoryChipActive" : "newsCategoryChip"}
-              onClick={() => setNewsCategory(label)}
+              onClick={() => {
+                setNewsCategory(label);
+                setCategoryMenuOpen(false);
+              }}
             >
               <Icon size={14} aria-hidden="true" />
               <span>{label}</span>
             </button>
           ))}
+          {isMobile && newsCategories.length > visibleCategoryCount ? (
+            <button
+              type="button"
+              className="newsCategoryChip"
+              aria-label="Open category menu"
+              onClick={() => setCategoryMenuOpen((v) => !v)}
+            >
+              <FiMenu size={14} aria-hidden="true" />
+              <span>More</span>
+            </button>
+          ) : null}
         </div>
+        {isMobile && categoryMenuOpen ? (
+          <div
+            style={{
+              position: "absolute",
+              right: 8,
+              top: "calc(100% + 6px)",
+              zIndex: 95,
+              display: "grid",
+              gap: 6,
+              width: "min(220px, calc(100vw - 16px))",
+              maxHeight: "46vh",
+              overflowY: "auto",
+              padding: "8px",
+              borderRadius: 10,
+              border: "1px solid rgba(255,255,255,0.18)",
+              background: "#3f3f3f",
+              boxShadow: "0 10px 24px rgba(0,0,0,0.32)",
+            }}
+          >
+            {newsCategories.map(({ label, Icon }) => (
+              <button
+                key={`menu-${label}`}
+                type="button"
+                className={newsCategory === label ? "newsCategoryChip newsCategoryChipActive" : "newsCategoryChip"}
+                onClick={() => {
+                  setNewsCategory(label);
+                  setCategoryMenuOpen(false);
+                }}
+                style={{ justifyContent: "flex-start" }}
+              >
+                <Icon size={14} aria-hidden="true" />
+                <span>{label}</span>
+              </button>
+            ))}
+          </div>
+        ) : null}
       </div>
+      {isMobile ? (
+        <div className="mobileSearchBarStrip" aria-label="Search bar">
+          <div className="mobileSearchBarStripInner">
+            <HeaderSearchBar placeholder="Search" />
+            <HowItWorksTrigger />
+          </div>
+        </div>
+      ) : null}
       <section className="workspaceShell" style={shellStyle}>
         <aside ref={railSeam.asideRef} className={`workspaceSidebar${sidebarCollapsed && !isMobile ? " workspaceSidebarCollapsed" : ""}`}>
           <div className="sidebarRailToggle" style={{ display: "flex", alignItems: "center", justifyContent: isMobile ? "flex-end" : "center", gap: 10 }}>
@@ -305,40 +403,134 @@ export default function NewsPage() {
           </div>
 
           <div className="sidebarStack">
-            <SidebarCreateAction
-              sidebarCollapsed={sidebarCollapsed && !isMobile}
-              items={[{ label: "Publish story", href: "/new?type=publish" }]}
-            />
-            <button
-              type="button"
-              onClick={() => setActivePanel("publish")}
-              className={activePanel === "publish" ? "tab tabActive" : "tab"}
-              title="Publish"
-              data-sidebar-tip="Publish"
-              style={{ padding: "6px 8px" }}
-            >
-              <span style={{ display: "flex", alignItems: "center", justifyContent: sidebarCollapsed ? "center" : "flex-start", gap: 8, width: "100%" }}>
-                <span style={{ display: "inline-flex", color: "#5a5a5a" }} aria-hidden="true">
-                  <WireIcon shape="publish" />
-                </span>
-                {!sidebarCollapsed ? <span className="sidebarNavLabel">Publish</span> : null}
-              </span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setActivePanel("recent")}
-              className={activePanel === "recent" ? "tab tabActive" : "tab"}
-              title="Recent"
-              data-sidebar-tip="Recent"
-              style={{ padding: "6px 8px" }}
-            >
-              <span style={{ display: "flex", alignItems: "center", justifyContent: sidebarCollapsed ? "center" : "flex-start", gap: 8, width: "100%" }}>
-                <span style={{ display: "inline-flex", color: "#5a5a5a" }} aria-hidden="true">
-                  <WireIcon shape="submitted" />
-                </span>
-                {!sidebarCollapsed ? <span className="sidebarNavLabel">Recent</span> : null}
-              </span>
-            </button>
+            {isMobile ? (
+              <>
+                <button
+                  type="button"
+                  className={headerSection === "journals" ? "tab tabActive mobileBottomNavItem" : "tab mobileBottomNavItem"}
+                  title="Journals"
+                  onClick={() => {
+                    setHeaderSection("journals");
+                    setActivePanel("publish");
+                  }}
+                >
+                  <span style={{ display: "inline-flex", flexDirection: "column", alignItems: "center", gap: 3 }}>
+                    <FiFileText size={18} aria-hidden="true" />
+                    <span className="sidebarNavLabel">Journals</span>
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  className={headerSection === "premiers" ? "tab tabActive mobileBottomNavItem" : "tab mobileBottomNavItem"}
+                  title="Premiers"
+                  onClick={() => {
+                    setHeaderSection("premiers");
+                    setActivePanel("recent");
+                  }}
+                >
+                  <span style={{ display: "inline-flex", flexDirection: "column", alignItems: "center", gap: 3 }}>
+                    <FiTrendingUp size={18} aria-hidden="true" />
+                    <span className="sidebarNavLabel">Premiers</span>
+                  </span>
+                </button>
+                <div className="mobileBottomActionHubWrap">
+                  <button
+                    type="button"
+                    className="mobileBottomActionHub"
+                    aria-label="Open newsroom actions"
+                    onClick={() => setMobileActionMenuOpen((v) => !v)}
+                  >
+                    <span style={{ display: "inline-flex", flexDirection: "column", alignItems: "center", gap: 3 }}>
+                      <FiPlus size={18} aria-hidden="true" />
+                      <span className="sidebarNavLabel">Actions</span>
+                    </span>
+                  </button>
+                  {mobileActionMenuOpen ? (
+                    <div className="mobileBottomActionMenu">
+                      <Link
+                        href="/new?type=publish"
+                        className="mobileBottomActionMenuItem"
+                        onClick={() => setMobileActionMenuOpen(false)}
+                      >
+                        <WireIcon shape="publish" />
+                        <span>Publish story</span>
+                      </Link>
+                      <button
+                        type="button"
+                        className="mobileBottomActionMenuItem"
+                        onClick={() => {
+                          setActivePanel("publish");
+                          setMobileActionMenuOpen(false);
+                        }}
+                      >
+                        <WireIcon shape="publish" />
+                        <span>Publish queue</span>
+                      </button>
+                      <button
+                        type="button"
+                        className="mobileBottomActionMenuItem"
+                        onClick={() => {
+                          setActivePanel("recent");
+                          setMobileActionMenuOpen(false);
+                        }}
+                      >
+                        <WireIcon shape="submitted" />
+                        <span>Recent stories</span>
+                      </button>
+                    </div>
+                  ) : null}
+                </div>
+                <div className="mobileBottomNavItem mobileBottomWalletItem">
+                  <WalletControl
+                    walletAddress={walletAddress}
+                    walletStatus={walletStatus}
+                    walletChain={walletChain}
+                    setWalletChain={setWalletChain}
+                    connectWallet={connectWallet}
+                    disconnectWallet={disconnectWallet}
+                    compact
+                  />
+                  <span className="sidebarNavLabel">Wallet</span>
+                </div>
+              </>
+            ) : (
+              <>
+                <SidebarCreateAction
+                  sidebarCollapsed={sidebarCollapsed && !isMobile}
+                  items={[{ label: "Publish story", href: "/new?type=publish" }]}
+                />
+                <button
+                  type="button"
+                  onClick={() => setActivePanel("publish")}
+                  className={activePanel === "publish" ? "tab tabActive" : "tab"}
+                  title="Publish"
+                  data-sidebar-tip="Publish"
+                  style={{ padding: "6px 8px" }}
+                >
+                  <span style={{ display: "flex", alignItems: "center", justifyContent: sidebarCollapsed ? "center" : "flex-start", gap: 8, width: "100%" }}>
+                    <span style={{ display: "inline-flex", color: "#5a5a5a" }} aria-hidden="true">
+                      <WireIcon shape="publish" />
+                    </span>
+                    <span className="sidebarNavLabel">Publish</span>
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActivePanel("recent")}
+                  className={activePanel === "recent" ? "tab tabActive" : "tab"}
+                  title="Recent"
+                  data-sidebar-tip="Recent"
+                  style={{ padding: "6px 8px" }}
+                >
+                  <span style={{ display: "flex", alignItems: "center", justifyContent: sidebarCollapsed ? "center" : "flex-start", gap: 8, width: "100%" }}>
+                    <span style={{ display: "inline-flex", color: "#5a5a5a" }} aria-hidden="true">
+                      <WireIcon shape="submitted" />
+                    </span>
+                    <span className="sidebarNavLabel">Recent</span>
+                  </span>
+                </button>
+              </>
+            )}
           </div>
 
           {!sidebarCollapsed ? <p className="status sidebarTitle">Use Publish to submit, Recent to verify results.</p> : null}

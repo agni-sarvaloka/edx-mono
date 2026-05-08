@@ -1,13 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { FormEvent, useState } from "react";
+import { FormEvent, Suspense, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { BrandGeoCluster } from "../../../shared/BrandGeoCluster";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
 
-export default function ConsoleNewPage() {
+function ConsoleNewPageInner() {
   const params = useSearchParams();
   const type = params.get("type") || "api-key";
   const [keyName, setKeyName] = useState("console-service");
@@ -82,5 +82,13 @@ export default function ConsoleNewPage() {
         </aside>
       </section>
     </main>
+  );
+}
+
+export default function ConsoleNewPage() {
+  return (
+    <Suspense fallback={<main className="page"><section className="panel">Loading…</section></main>}>
+      <ConsoleNewPageInner />
+    </Suspense>
   );
 }

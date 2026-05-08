@@ -17,14 +17,20 @@ import { clearWalletSession, persistWalletSession, restoreWalletSession } from "
 import { BrandGeoCluster } from "../../shared/BrandGeoCluster";
 import { SidebarCreateAction } from "../../shared/SidebarCreateAction";
 import { useWorkspaceShellHeight } from "../../shared/useWorkspaceShellHeight";
+import { localAppUrl } from "../../shared/localAppUrl";
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
+const API_BASE = localAppUrl(process.env.NEXT_PUBLIC_API_URL, 4000);
+const NEWS_URL = localAppUrl(process.env.NEXT_PUBLIC_NEWS_URL, 3003);
+const MARKET_URL = localAppUrl(process.env.NEXT_PUBLIC_MARKET_URL, 3006);
+const OFFICE_URL = localAppUrl(process.env.NEXT_PUBLIC_OFFICE_URL, 3007);
+const ASSEMBLY_URL = localAppUrl(process.env.NEXT_PUBLIC_ASSEMBLY_URL, 3002);
+const FINANCE_URL = localAppUrl(process.env.NEXT_PUBLIC_FINANCE_URL, 3004);
 const NAV_ITEMS = [
-  { key: "news", label: "EDX News", href: "http://localhost:3003", glyph: "N" },
-  { key: "market", label: "EDX Markets", href: "http://localhost:3006", glyph: "M" },
-  { key: "office", label: "EDX Office", href: "http://localhost:3007", glyph: "◇" },
-  { key: "forum", label: "EDX Assembly", href: "http://localhost:3002", glyph: "A" },
-  { key: "reserve", label: "EDX Finance", href: "http://localhost:3004", glyph: "R" },
+  { key: "news", label: "EDX News", href: NEWS_URL, glyph: "N" },
+  { key: "market", label: "EDX Markets", href: MARKET_URL, glyph: "M" },
+  { key: "office", label: "EDX Office", href: OFFICE_URL, glyph: "◇" },
+  { key: "forum", label: "EDX Assembly", href: ASSEMBLY_URL, glyph: "A" },
+  { key: "reserve", label: "EDX Finance", href: FINANCE_URL, glyph: "R" },
 ];
 
 function WireIcon({ shape }: { shape: "total" | "epoch" | "claims" | "lookup" }) {
@@ -201,20 +207,30 @@ export default function ReservePage() {
               <AppLauncherMenu items={NAV_ITEMS} activeKey={activeApp.key} onItemClick={() => setMenuOpen(false)} />
             ) : null}
           </div>
-          <HeaderSearchBar placeholder="Search" />
+          {!isMobile ? <HeaderSearchBar placeholder="Search" /> : null}
           <HeaderNotifications />
-          <HowItWorksTrigger />
-          <WalletControl
-            walletAddress={walletAddress}
-            walletStatus={walletStatus}
-            walletChain={walletChain}
-            setWalletChain={setWalletChain}
-            connectWallet={connectWallet}
-            disconnectWallet={disconnectWallet}
-          />
+          {!isMobile ? <HowItWorksTrigger /> : null}
+          {!isMobile ? (
+            <WalletControl
+              walletAddress={walletAddress}
+              walletStatus={walletStatus}
+              walletChain={walletChain}
+              setWalletChain={setWalletChain}
+              connectWallet={connectWallet}
+              disconnectWallet={disconnectWallet}
+            />
+          ) : null}
           <ProfileAvatarLink />
         </div>
       </header>
+      {isMobile ? (
+        <div className="mobileSearchBarStrip" aria-label="Search bar">
+          <div className="mobileSearchBarStripInner">
+            <HeaderSearchBar placeholder="Search" />
+            <HowItWorksTrigger />
+          </div>
+        </div>
+      ) : null}
       <section className="workspaceShell" style={shellStyle}>
         <aside ref={railSeam.asideRef} className={`workspaceSidebar${sidebarCollapsed && !isMobile ? " workspaceSidebarCollapsed" : ""}`}>
           {isMobile ? (
@@ -244,7 +260,7 @@ export default function ReservePage() {
                 <span style={{ display: "inline-flex", color: "#5a5a5a" }} aria-hidden="true">
                   <WireIcon shape="total" />
                 </span>
-                {!sidebarCollapsed ? <span className="sidebarNavLabel">Treasuries</span> : null}
+                <span className="sidebarNavLabel">Treasuries</span>
               </span>
             </button>
             <button
@@ -259,7 +275,7 @@ export default function ReservePage() {
                 <span style={{ display: "inline-flex", color: "#5a5a5a" }} aria-hidden="true">
                   <WireIcon shape="lookup" />
                 </span>
-                {!sidebarCollapsed ? <span className="sidebarNavLabel">Reserves</span> : null}
+                <span className="sidebarNavLabel">Reserves</span>
               </span>
             </button>
             <button
@@ -274,9 +290,23 @@ export default function ReservePage() {
                 <span style={{ display: "inline-flex", color: "#5a5a5a" }} aria-hidden="true">
                   <WireIcon shape="epoch" />
                 </span>
-                {!sidebarCollapsed ? <span className="sidebarNavLabel">Farms</span> : null}
+                <span className="sidebarNavLabel">Farms</span>
               </span>
             </button>
+            {isMobile ? (
+              <div className="mobileBottomNavItem mobileBottomWalletItem">
+                <WalletControl
+                  walletAddress={walletAddress}
+                  walletStatus={walletStatus}
+                  walletChain={walletChain}
+                  setWalletChain={setWalletChain}
+                  connectWallet={connectWallet}
+                  disconnectWallet={disconnectWallet}
+                  compact
+                />
+                <span className="sidebarNavLabel">Wallet</span>
+              </div>
+            ) : null}
           </div>
 
           {!sidebarCollapsed ? (

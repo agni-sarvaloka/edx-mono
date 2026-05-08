@@ -18,14 +18,20 @@ import { OfficeCenterNav } from "../../shared/OfficeCenterNav";
 import { SidebarCreateAction } from "../../shared/SidebarCreateAction";
 import { FactoryCreateFlowInline } from "./FactoryCreateFlowInline";
 import { useWorkspaceShellHeight } from "../../shared/useWorkspaceShellHeight";
+import { localAppUrl } from "../../shared/localAppUrl";
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
+const API_BASE = localAppUrl(process.env.NEXT_PUBLIC_API_URL, 4000);
+const NEWS_URL = localAppUrl(process.env.NEXT_PUBLIC_NEWS_URL, 3003);
+const MARKET_URL = localAppUrl(process.env.NEXT_PUBLIC_MARKET_URL, 3006);
+const OFFICE_URL = localAppUrl(process.env.NEXT_PUBLIC_OFFICE_URL, 3007);
+const ASSEMBLY_URL = localAppUrl(process.env.NEXT_PUBLIC_ASSEMBLY_URL, 3002);
+const FINANCE_URL = localAppUrl(process.env.NEXT_PUBLIC_FINANCE_URL, 3004);
 const NAV_ITEMS = [
-  { key: "news", label: "EDX News", href: "http://localhost:3003", glyph: "N" },
-  { key: "market", label: "EDX Markets", href: "http://localhost:3006", glyph: "M" },
-  { key: "office", label: "EDX Office", href: "http://localhost:3007", glyph: "◇" },
-  { key: "forum", label: "EDX Assembly", href: "http://localhost:3002", glyph: "A" },
-  { key: "reserve", label: "EDX Finance", href: "http://localhost:3004", glyph: "R" },
+  { key: "news", label: "EDX News", href: NEWS_URL, glyph: "N" },
+  { key: "market", label: "EDX Markets", href: MARKET_URL, glyph: "M" },
+  { key: "office", label: "EDX Office", href: OFFICE_URL, glyph: "◇" },
+  { key: "forum", label: "EDX Assembly", href: ASSEMBLY_URL, glyph: "A" },
+  { key: "reserve", label: "EDX Finance", href: FINANCE_URL, glyph: "R" },
 ];
 
 export default function FactoryPage() {
@@ -168,13 +174,23 @@ export default function FactoryPage() {
             <button type="button" className="menuButton" onClick={() => setMenuOpen((v) => !v)} aria-label="Open app launcher"><FiGrid size={15} aria-hidden="true" /></button>
             {menuOpen ? <AppLauncherMenu items={NAV_ITEMS} activeKey={activeApp.key} onItemClick={() => setMenuOpen(false)} /> : null}
           </div>
-          <HeaderSearchBar placeholder="Search" />
+          {!isMobile ? <HeaderSearchBar placeholder="Search" /> : null}
           <HeaderNotifications />
-          <HowItWorksTrigger />
-          <WalletControl walletAddress={walletAddress} walletStatus={walletStatus} walletChain={walletChain} setWalletChain={setWalletChain} connectWallet={connectWallet} disconnectWallet={disconnectWallet} />
+          {!isMobile ? <HowItWorksTrigger /> : null}
+          {!isMobile ? (
+            <WalletControl walletAddress={walletAddress} walletStatus={walletStatus} walletChain={walletChain} setWalletChain={setWalletChain} connectWallet={connectWallet} disconnectWallet={disconnectWallet} />
+          ) : null}
           <ProfileAvatarLink />
         </div>
       </header>
+      {isMobile ? (
+        <div className="mobileSearchBarStrip" aria-label="Search bar">
+          <div className="mobileSearchBarStripInner">
+            <HeaderSearchBar placeholder="Search" />
+            <HowItWorksTrigger />
+          </div>
+        </div>
+      ) : null}
 
       <section className="workspaceShell" style={shellStyle}>
         <aside ref={railSeam.asideRef} className={`workspaceSidebar${sidebarCollapsed && !isMobile ? " workspaceSidebarCollapsed" : ""}`}>
@@ -203,21 +219,27 @@ export default function FactoryPage() {
             <button type="button" className={module === "dashboard" ? "tab tabActive" : "tab"} title="Dashboard analytics" data-sidebar-tip="Dashboard analytics" style={{ padding: "6px 8px" }} onClick={() => setModule("dashboard")}>
               <span style={{ display: "flex", alignItems: "center", justifyContent: sidebarCollapsed ? "center" : "flex-start", gap: 8, width: "100%" }}>
                 <span aria-hidden="true" style={{ display: "inline-flex", color: "#f2f2f2" }}><FiBarChart2 size={18} /></span>
-                {!sidebarCollapsed ? <span className="sidebarNavLabel">Dashboard</span> : null}
+                <span className="sidebarNavLabel">Dashboard</span>
               </span>
             </button>
             <button type="button" className={module === "explore" ? "tab tabActive" : "tab"} title="Browse markets" data-sidebar-tip="Browse markets" style={{ padding: "6px 8px" }} onClick={() => setModule("explore")}>
               <span style={{ display: "flex", alignItems: "center", justifyContent: sidebarCollapsed ? "center" : "flex-start", gap: 8, width: "100%" }}>
                 <span aria-hidden="true" style={{ display: "inline-flex", color: "#f2f2f2" }}><FiCompass size={18} /></span>
-                {!sidebarCollapsed ? <span className="sidebarNavLabel">Browse markets</span> : null}
+                <span className="sidebarNavLabel">Browse markets</span>
               </span>
             </button>
             <button type="button" className={module === "create" ? "tab tabActive" : "tab"} title="Create market" data-sidebar-tip="Create market" style={{ padding: "6px 8px" }} onClick={() => setModule("create")}>
               <span style={{ display: "flex", alignItems: "center", justifyContent: sidebarCollapsed ? "center" : "flex-start", gap: 8, width: "100%" }}>
                 <span aria-hidden="true" style={{ display: "inline-flex", color: "#f2f2f2" }}><FiEdit3 size={18} /></span>
-                {!sidebarCollapsed ? <span className="sidebarNavLabel">Create market</span> : null}
+                <span className="sidebarNavLabel">Create market</span>
               </span>
             </button>
+            {isMobile ? (
+              <div className="mobileBottomNavItem mobileBottomWalletItem">
+                <WalletControl walletAddress={walletAddress} walletStatus={walletStatus} walletChain={walletChain} setWalletChain={setWalletChain} connectWallet={connectWallet} disconnectWallet={disconnectWallet} compact />
+                <span className="sidebarNavLabel">Wallet</span>
+              </div>
+            ) : null}
           </div>
           {!sidebarCollapsed ? (
             <p className="status sidebarTitle">

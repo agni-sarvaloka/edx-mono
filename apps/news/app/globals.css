@@ -1,5 +1,8 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap");
+
 :root {
   color-scheme: light;
+  --font-plus-jakarta: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --bg: #f4f4f4;
   --panel: #fbfbfb;
   --line: #d1d1d1;
@@ -16,6 +19,140 @@ button, input, select, textarea { font: inherit; }
 
 body.edxScrollbarLock {
   overflow: hidden;
+}
+
+@media (max-width: 900px) {
+  .topbarCenterNav {
+    display: none !important;
+  }
+
+  .page > section.workspaceShell > aside.workspaceSidebar .sidebarStack {
+    justify-content: space-evenly !important;
+    gap: 8px !important;
+    position: relative !important;
+    padding: 0 16px !important;
+  }
+
+  .page > section.workspaceShell > aside.workspaceSidebar .mobileBottomNavItem {
+    flex: 1 1 0 !important;
+    max-width: 72px !important;
+  }
+
+  .page > section.workspaceShell > aside.workspaceSidebar .mobileBottomWalletItem {
+    display: inline-flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 3px !important;
+    max-width: 64px !important;
+  }
+
+  .page > section.workspaceShell > aside.workspaceSidebar .mobileBottomWalletItem .walletControlWrap {
+    position: static !important;
+  }
+
+  .page > section.workspaceShell > aside.workspaceSidebar .mobileBottomWalletItem .walletControlButton {
+    width: 34px !important;
+    min-width: 34px !important;
+    max-width: 34px !important;
+    height: 34px !important;
+    min-height: 34px !important;
+    border-radius: 9px !important;
+    padding: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: transparent !important;
+    border: 1px solid transparent !important;
+  }
+
+  .page > section.workspaceShell > aside.workspaceSidebar .mobileBottomWalletItem .walletControlIcon {
+    width: 18px !important;
+    height: 18px !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    color: #f1f1f1 !important;
+    border: none !important;
+  }
+
+  .page > section.workspaceShell > aside.workspaceSidebar .mobileBottomWalletItem .sidebarNavLabel {
+    text-align: center !important;
+    width: 100% !important;
+  }
+
+  .page > section.workspaceShell > aside.workspaceSidebar .mobileBottomActionHubWrap {
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    transform: translateY(-8%) !important;
+    z-index: 3 !important;
+    width: 58px !important;
+    display: inline-flex !important;
+    justify-content: center !important;
+    margin: 0 auto !important;
+  }
+
+  .page > section.workspaceShell > aside.workspaceSidebar .mobileBottomActionHub {
+    width: 52px !important;
+    height: 52px !important;
+    min-width: 52px !important;
+    min-height: 52px !important;
+    border-radius: 999px !important;
+    border: 1px solid rgba(255, 255, 255, 0.26) !important;
+    background: linear-gradient(180deg, #5a5a5a 0%, #3f3f3f 100%) !important;
+    color: #f3f3f3 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3) !important;
+    transform: none !important;
+  }
+
+  .page > section.workspaceShell > aside.workspaceSidebar .mobileBottomNavItem > span {
+    flex-direction: column !important;
+    gap: 3px !important;
+  }
+
+  .page > section.workspaceShell > aside.workspaceSidebar .sidebarNavLabel {
+    display: inline-block !important;
+    font-size: 0.56rem !important;
+    line-height: 1 !important;
+    letter-spacing: 0.02em !important;
+  }
+
+  .page > section.workspaceShell > aside.workspaceSidebar .mobileBottomActionMenu {
+    position: fixed !important;
+    left: 50% !important;
+    bottom: calc(70px + env(safe-area-inset-bottom, 0px)) !important;
+    transform: translateX(-50%) !important;
+    width: min(240px, calc(100vw - 22px)) !important;
+    display: grid !important;
+    gap: 6px !important;
+    padding: 8px !important;
+    border-radius: 12px !important;
+    border: 1px solid rgba(255, 255, 255, 0.22) !important;
+    background: #3f3f3f !important;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.34) !important;
+    z-index: 10040 !important;
+  }
+
+  .page > section.workspaceShell > aside.workspaceSidebar .mobileBottomActionMenuItem {
+    width: 100% !important;
+    border: 0 !important;
+    border-radius: 9px !important;
+    background: rgba(255, 255, 255, 0.08) !important;
+    color: #f3f3f3 !important;
+    min-height: 34px !important;
+    padding: 7px 10px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 8px !important;
+    text-decoration: none !important;
+    font-size: 0.74rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.02em !important;
+  }
 }
 
 .page { width: 100%; max-width: none; margin: 0; padding: 12px var(--page-pad-x) var(--page-pad-bottom); position: relative; isolation: isolate; min-height: 100vh; min-height: 100dvh; box-sizing: border-box; }
@@ -1962,17 +2099,64 @@ section.workspaceShell {
     padding-top: 7px !important;
     padding-bottom: 7px !important;
     align-items: center !important;
+    overflow-x: hidden !important;
+    justify-content: flex-start !important;
   }
 
   .newsCategorySlickInner {
     min-height: 28px !important;
     align-items: center !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    justify-content: flex-start !important;
+    gap: 8px !important;
+    padding: 0 10px !important;
+    overflow: hidden !important;
   }
 
   .newsCategoryChip {
     min-height: 28px !important;
     padding: 7px 10px !important;
     line-height: 1.2 !important;
+  }
+
+  /* Keep category strip flush under mobile header (no spacer gap). */
+  .page > header.topbar {
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+  }
+
+  .page > header.topbar + .newsCategorySlick {
+    margin-top: 0 !important;
+  }
+
+  /* Hard lock: prevent an empty second header row from creating a gap. */
+  .topbar.topbarWithCenter {
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    grid-template-areas: "leading right" !important;
+    row-gap: 0 !important;
+    min-height: auto !important;
+  }
+
+  .topbarCenterNav {
+    display: none !important;
+  }
+}
+
+/* Absolute mobile lock: no gap between header and category strip in News */
+@media (max-width: 900px) {
+  html body.edx-with-utility-chrome main.page > header.topbar.topbarWithCenter {
+    margin-bottom: 0 !important;
+    padding-bottom: var(--edx-app-topbar-pad-y, 4px) !important;
+    row-gap: 0 !important;
+    min-height: auto !important;
+    height: auto !important;
+    border-bottom: 0 !important;
+  }
+
+  html body.edx-with-utility-chrome main.page > .newsCategorySlick {
+    margin-top: 0 !important;
+    top: var(--news-header-live-h, var(--edx-app-topbar-h, 64px)) !important;
   }
 }
 

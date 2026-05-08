@@ -1,0 +1,9 @@
+[build]
+  command = "npm --prefix ../.. install --no-audit --no-fund"
+  functions = "netlify/functions"
+  publish = "."
+
+[[redirects]]
+  from = "/*"
+  to = "/.netlify/functions/api"
+  status = 200

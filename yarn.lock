@@ -11,6 +11,7 @@
   version "0.1.0"
   resolved "file:services/api"
   dependencies:
+    "@fastify/aws-lambda" "^5.1.4"
     "@fastify/cors" "^8.5.0"
     "@fastify/jwt" "^8.0.1"
     fastify "^4.28.1"
@@ -111,6 +112,11 @@
     ajv "^8.11.0"
     ajv-formats "^2.1.1"
     fast-uri "^2.0.0"
+
+"@fastify/aws-lambda@^5.1.4":
+  version "5.1.4"
+  resolved "https://registry.npmjs.org/@fastify/aws-lambda/-/aws-lambda-5.1.4.tgz"
+  integrity sha512-ExyaFMcEJXyUnYktzs5ww/5iDI8LcXMiIMnYZW6aavSIu+W0d08bJhvw8ShHL9wsRrRvfH+BOLdUEVB8oQ4Rew==
 
 "@fastify/cors@^8.5.0":
   version "8.5.0"

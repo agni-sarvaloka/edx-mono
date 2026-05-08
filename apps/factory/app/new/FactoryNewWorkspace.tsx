@@ -15,6 +15,8 @@ import { deployMarketViaWallet, deriveMarketId } from "../../lib/evmDeployMarket
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
 const ASSEMBLY_ORIGIN = process.env.NEXT_PUBLIC_ASSEMBLY_URL || "http://localhost:3002";
+const MARKET_URL = process.env.NEXT_PUBLIC_MARKET_URL || "http://localhost:3006";
+const DOCS_URL = process.env.NEXT_PUBLIC_DOCS_URL || "http://localhost:3005";
 const FACTORY_ADDR = (process.env.NEXT_PUBLIC_MARKET_FACTORY_ADDRESS || "").trim() as Address | "";
 
 export default function FactoryNewWorkspace() {
@@ -314,11 +316,11 @@ export default function FactoryNewWorkspace() {
                   Saving talks to the API at <code className="factoryInlineCode">{API_BASE}</code> (start backend if it fails).
                 </li>
                 <li>
-                  <a href="http://localhost:3006">Markets</a>
+                  <a href={MARKET_URL}>Markets</a>
                   {" · "}
-                  <a href="http://localhost:3002">Assembly</a>
+                  <a href={ASSEMBLY_ORIGIN}>Assembly</a>
                   {" · "}
-                  <a href="http://localhost:3005">Docs</a>
+                  <a href={DOCS_URL}>Docs</a>
                 </li>
               </ul>
             </div>

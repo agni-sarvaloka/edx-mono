@@ -13,6 +13,9 @@ node_modules/
 
 # Build and cache output
 .next/
+.netlify/
+out/
+apps/*/apps/
 dist/
 build/
 coverage/
